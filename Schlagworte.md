@@ -39,3 +39,5 @@ Der Stoppwort-Filter ist ebenfalls eine reine Text-Datei (UTF-8-kodiert). In die
     ablaufschemas
     ablesbar
     abstimmung
+
+Die richtige Schreibweise ist nicht grundsätzlich Singular oder grundsätzlich Plural, sondern wird von Fall zu Fall festgelegt. Bei vielen Fällen passt der Plural besser (verkehrsunfälle, splielplätze, ...), weil es auch in den Dokumenten, die durch diese Schlagworte gekennzeichnet werden, oft um mehrere dieser Objekte geht. In anderen Fällen ist das Dokument selbst das Objekt, wie z.B. bei "Bebauungsplan". In diesem Fall ist der Singular besser geeignet.
