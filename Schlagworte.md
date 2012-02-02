@@ -25,7 +25,7 @@ Die richtige Schreibweise ist nicht grundsätzlich Singular oder grundsätzlich 
 
 ## Der Stoppwort-Filter
 
-Der Stoppwort-Filter ist ebenfalls eine reine Text-Datei (UTF-8-kodiert). In dieser Datei ist je Zeile ein Stoppwort enthalten. Leerzeichen am Anfang oder am Ende spielen keine Rolle.
+Der Stoppwort-Filter ist eine reine Text-Datei (UTF-8-kodiert) mit dem Namen `stopwords_terms.txt` In dieser Datei ist je Zeile ein Stoppwort-Eintrag enthalten. Leerzeichen am Anfang oder am Ende spielen keine Rolle.
 
 **Auszug:**
 
