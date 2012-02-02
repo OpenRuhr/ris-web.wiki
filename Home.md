@@ -1,1 +1,1 @@
-Welcome to the offeneskoeln wiki!
+Bitte nutze die [Seitenübersicht](https://github.com/marians/offeneskoeln/wiki/_pages) zum Navigieren.
