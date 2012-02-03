@@ -77,11 +77,14 @@ Damit die Suche funktionieren kann, muss ein Suchindex aufgebaut werden.
 
 _**TODO: Diesen schritt dokumentieren**_
 
-### Webapp-Code auschecken
+### Webapp Konfiguration anpassen
 Achtung: Aktuell liegt der Webapp-Code noch nicht im Repository. Diese Doku beschreibt an dieser Stelle nur, wie es demnächst laufen wird.
 
-1. Wechsele im Terminal in das Verzeichnis, in dem Du den webapp Unterordner anlegen möchtest.
-2. Checke den Unterordner `webapp` dort hin aus.
+Bearbeite in Deinem lokalen Clone die Datei `webapp/config.py` und achte darauf, dass diese Einstellungen passend zu Deiner Umgebung gesetzt sind:
+
+        BASE_URL = 'http://localhost:8080/'
+        BASE_PATH = '/pfad/zum/lokalen/clone/webapp'
+        SOLR_URL = 'http://localhost:8983/solr'
 
 ### JavaScript-Verweise im Haupt-Template anpassen
 In der Produktionsumbegung sind aus Gründen der Performance mehrere JavaScript-Dateien zu einer compact_XXX.js zusammengefasst. Für die Entwicklung musst du die Originale wieder einkommentieren. Bearbeite dafür die Datei `webapp/templates/layout.html`. Anstelle einer Zeile wie dieser hier...
