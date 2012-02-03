@@ -85,7 +85,7 @@ Bearbeite in Deinem lokalen Clone die Datei `webapp/config.py` und achte darauf,
         BASE_URL = 'http://localhost:8080/'
         BASE_PATH = '/pfad/zum/lokalen/clone/webapp'
         SOLR_URL = 'http://localhost:8983/solr'
-        web.config.debug = False
+        web.config.debug = True
         cache = False
 
 ### JavaScript-Verweise im Haupt-Template anpassen
