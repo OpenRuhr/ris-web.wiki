@@ -34,24 +34,15 @@ Achtung: Aktuell liegt der Webapp-Code noch nicht im Repository. Diese Doku besc
 2. Checke den Unterordner `webapp` dort hin aus.
 
 ### JavaScript-Verweise im Haupt-Template anpassen
-In der Produktionsumbegung sind aus Gründen der Performance mehrere JavaScript-Dateien zu einer compact_XXX.js zusammengefasst. Für die Entwicklung musst du die Originale wieder einkommentieren. Bearbeite dafür die Datei `webapp/templates/layout.html`. Dieser Block...
+In der Produktionsumbegung sind aus Gründen der Performance mehrere JavaScript-Dateien zu einer compact_XXX.js zusammengefasst. Für die Entwicklung musst du die Originale wieder einkommentieren. Bearbeite dafür die Datei `webapp/templates/layout.html`. Anstelle einer Zeile wie dieser hier...
 
-      <!--
-      <script type="text/javascript" src="/static/js/leaflet_0.3.min.js"></script>
-      <script type="text/javascript" src="/static/js/jquery.ajaxq.js"></script>
-      <script type="text/javascript" src="/static/js/script.js"></script>
-      -->
       <script type="text/javascript" src="/static/js/compact_201201302117.js"></script>
 
-...soll bei Dir fürs Entwickeln so aussehen:
+...brauchst Du dies:
 
       <script type="text/javascript" src="/static/js/leaflet_0.3.min.js"></script>
       <script type="text/javascript" src="/static/js/jquery.ajaxq.js"></script>
       <script type="text/javascript" src="/static/js/script.js"></script>
-      <!--
-      <script type="text/javascript" src="/static/js/compact_201201302117.js"></script>
-      -->
-
 
 ### Webapp starten
 
