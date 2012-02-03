@@ -29,7 +29,7 @@ Du führst in dem Ordner, in dem Du Deinen lokalen Clone ablegen möchtest, dies
 ### Benötigte Python-Module installieren
 Am einfachsten geht das mit easy_install ([setuptools](http://pypi.python.org/pypi/setuptools)).
 
-* `sudo easy_install webpy`
+* `sudo easy_install web.py`
 
 _**TODO: Tatsächlich benötigte Module auflisten.**_
 
