@@ -33,19 +33,6 @@ Achtung: Aktuell liegt der Webapp-Code noch nicht im Repository. Diese Doku besc
 1. Wechsele im Terminal in das Verzeichnis, in dem Du den webapp Unterordner anlegen möchtest.
 2. Checke den Unterordner `webapp` dort hin aus.
 
-### Cloudmade API Key erstellen
-Die Kacheln für die Kartendarstellung werden von Cloudmade ausgeliefert. Der API-Schlüssel, der auf offeneskoeln.de zum Einsatz kommt, funktioniert nicht, wenn man die Seite unter `localhost` aufruft. Der musst Du Dir zum Entwickeln einen eigenen API-Key erstellen.
-
-1. Gehe auf [cloudmade.com](http://cloudmade.com/) und klicke oben rechts auf "Sign In" oder logge Dich ein, falls Du schon einen Account hast.
-2. Klicke auf der Seite "My Account" auf "Get API Key".
-3. Fülle das Formular folgendermaßen aus:
-   * *What will your new app be called?* `Offenes Köln Entwicklung`
-   * *URL of a webpage that has information about your app*: `http://localhot:8080/`
-   * *How will you use CloudMade's APIs*: `Local development for http://offeneskoeln.de/`
-   * *Pricing Plan*: `Free`
-   * *Promote My App*: Nicht ankreuzen
-4. 
-
 ### JavaScript-Verweise im Haupt-Template anpassen
 In der Produktionsumbegung sind aus Gründen der Performance mehrere JavaScript-Dateien zu einer compact_XXX.js zusammengefasst. Für die Entwicklung musst du die Originale wieder einkommentieren. Bearbeite dafür die Datei `webapp/templates/layout.html`. Dieser Block...
 
