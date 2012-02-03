@@ -20,9 +20,21 @@ Voraussetzungen:
 
 ### Benötigte Python-Module installieren
 Am einfachsten geht das mit easy_install ([setuptools](http://pypi.python.org/pypi/setuptools)).
+
 * `sudo easy_install webpy`
 
 ### web.py patchen (optional)
 web.py hat ein Problem, das sich nur bemerkbar macht, wenn man die Applikation unter FastCGI und mit URL-Rewriting betreibt. Hierbei wird der Pfad von HTTP-Cookies falsch gesetzt, was dazu führt, dass das Session-Management nicht funktioniert.
 TODO: Link zum Patch
 
+### Webapp-Code auschecken
+Achtung: Aktuell liegt der Webapp-Code noch nicht im Repository. Diese Doku beschreibt an dieser Stelle nur, wie es demnächst laufen wird.
+
+1. Wechsele im Terminal in das Verzeichnis, in dem Du den webapp Unterordner anlegen möchtest.
+2. Checke den Unterordner `webapp` dort hin aus.
+
+### Webapp starten
+
+1. Wechsele in der Konsole in den `webapp` Ordner, den Du via git ausgecheckt hast.
+2. Führe das Kommando `python ./dispatch.py` aus.
+3. Öffne die URL [http://localhost:8080/](http://localhost:8080/) im Browser.
