@@ -11,3 +11,21 @@ Ermittelt die Anzahl der PDF-Seiten aus den Daten in _attachments_ und _attachme
         WHERE attachment_mimetype="application/pdf" and height=300
         GROUP BY a.attachment_id
     ) t1
+
+### Vorlagentexte und die dazu gehörigen Gremien
+
+Gibt alle Vorlagentexte mit den Gremien, aus denen die Vorlagen stammen, aus. Kann z.B. genutzt werden, um Bayes-Klassifizierung zu trainieren.
+
+    SELECT
+	attachment_content, committees.committee_id, committee_title
+	FROM attachments
+	LEFT JOIN submissions2attachments ON submissions2attachments.attachment_id=attachments.attachment_id
+	LEFT JOIN submissions ON submissions2attachments.submission_id=submissions.submission_id
+	LEFT JOIN agendaitems2submissions ON agendaitems2submissions.submission_id=submissions.submission_id
+	LEFT JOIN agendaitems ON agendaitems2submissions.agendaitem_id=agendaitems.agendaitem_id
+	LEFT JOIN sessions ON agendaitems.session_id=sessions.session_id
+	LEFT JOIN committees ON sessions.committee_id=committees.committee_id
+	WHERE attachment_content IS NOT NULL AND attachment_content != ''
+		AND committee_title LIKE "Bezirksvertretung%"
+    ORDER BY committees.committee_id
+    LIMIT 10000
