@@ -28,4 +28,19 @@ Gibt alle Vorlagentexte mit den Gremien, aus denen die Vorlagen stammen, aus. Ka
 	WHERE attachment_content IS NOT NULL AND attachment_content != ''
 		AND committee_title LIKE "Bezirksvertretung%"
     ORDER BY committees.committee_id
+
+### Antragstexte und dazu gehörige Gremien
+
+    SELECT
+	attachment_content, committees.committee_id, committee_title
+	FROM attachments
+	LEFT JOIN requests2attachments ON requests2attachments.attachment_id=attachments.attachment_id
+	LEFT JOIN requests ON requests2attachments.request_id=requests.request_id
+	LEFT JOIN agendaitems2requests ON agendaitems2requests.request_id=requests.request_id
+	LEFT JOIN agendaitems ON agendaitems2requests.agendaitem_id=agendaitems.agendaitem_id
+	LEFT JOIN sessions ON agendaitems.session_id=sessions.session_id
+	LEFT JOIN committees ON sessions.committee_id=committees.committee_id
+	WHERE attachment_content IS NOT NULL AND attachment_content != ''
+		AND committee_title LIKE "Bezirksvertretung%"
+    ORDER BY committees.committee_id
     LIMIT 10000
