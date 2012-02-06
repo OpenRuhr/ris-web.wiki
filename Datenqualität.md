@@ -3,6 +3,8 @@ Diese Seite soll dazu dienen, Möglichkeiten zur automatischen Bestimmung der Da
 **Wir können zählen:**
 
 * submissions/requests ohne Datum
+* submissions ohne submission_subject
+* requests ohne request_subject
 
 * agendaitems ohne agendaitem_identifier
 
@@ -13,4 +15,6 @@ Diese Seite soll dazu dienen, Möglichkeiten zur automatischen Bestimmung der Da
 
 * sessions (in der Vergangenheit) ohne session_time_end
 * sessions ohne attachments (via sessions2attachments)
-* 
+
+* geo_objects ohne geo_nodes
+* geo_nodes ohne geo_objects
