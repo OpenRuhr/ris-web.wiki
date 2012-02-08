@@ -17,6 +17,8 @@ Du führst in dem Ordner, in dem Du Deinen lokalen Clone ablegen möchtest, dies
 
     git clone https://<dein_github_benutzername>@github.com/marians/offeneskoeln.git
 
+Ersetze dabei `<dein_github_benutzername>` durch Deinen github.com Benutzernamen.
+
 ### Vorbereitung der Datenbank
 1. Richte eine neue Datenbank mit dem Namen `offeneskoeln` ein.
 2. Lege einen Nutzer mit dem Namen `offeneskoeln` an
@@ -87,8 +89,15 @@ Solr benötigt einen Index, in dem gesucht werden kann. Diesen bauen wir nun auf
 
         python ./solr_import.py
 
-Das kann je nach Rechenleistung ca. eine Stunde dauern. Der Fortschritt wird Dir an der Konsole ausgegeben.
+Das kann je nach Rechenleistung ca. eine Stunde dauern. Der Fortschritt wird an der Konsole ausgegeben.
 
+Nach dem Import solltest Du eine Suche direkt über den Webservice ausführen, um sicher zu stellen, dass der Index Daten enthält. Rufe dafür diese URL auf:
+
+    [http://127.0.0.1:8983/solr/select?q=*:*](http://127.0.0.1:8983/solr/select?q=*:*)
+
+Dies sollte Dir eine JSON-Ausgabe liefern, in der unter anderem `status: 0` und `numFound` mit einer Zahl jenseits von 0 enthalten sein sollte. Falls Dir Dein Browser hierzu keine lesbare Ausgabe anzeigt, kannst Du alternativ auf XML-Ausgabe umschalten:
+
+    [http://127.0.0.1:8983/solr/select?wt=xml&q=*:*](http://127.0.0.1:8983/solr/select?wt=xml&q=*:*)
 
 _**TODO: Diesen schritt dokumentieren**_
 
