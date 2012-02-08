@@ -93,37 +93,28 @@ Das kann je nach Rechenleistung ca. eine Stunde dauern. Der Fortschritt wird an 
 
 Nach dem Import solltest Du eine Suche direkt über den Webservice ausführen, um sicher zu stellen, dass der Index Daten enthält. Rufe dafür diese URL auf:
 
-    [http://127.0.0.1:8983/solr/select?q=*:*](http://127.0.0.1:8983/solr/select?q=*:*)
+    http://127.0.0.1:8983/solr/select?q=*:*
 
 Dies sollte Dir eine JSON-Ausgabe liefern, in der unter anderem `status: 0` und `numFound` mit einer Zahl jenseits von 0 enthalten sein sollte. Falls Dir Dein Browser hierzu keine lesbare Ausgabe anzeigt, kannst Du alternativ auf XML-Ausgabe umschalten:
 
-    [http://127.0.0.1:8983/solr/select?wt=xml&q=*:*](http://127.0.0.1:8983/solr/select?wt=xml&q=*:*)
-
-_**TODO: Diesen schritt dokumentieren**_
+    http://127.0.0.1:8983/solr/select?wt=xml&q=*:*
 
 ### Webapp Konfiguration anpassen
 Achtung: Aktuell liegt der Webapp-Code noch nicht im Repository. Diese Doku beschreibt an dieser Stelle nur, wie es demnächst laufen wird.
 
-Bearbeite in Deinem lokalen Clone die Datei `webapp/config.py` und achte darauf, dass diese Einstellungen passend zu Deiner Umgebung gesetzt sind:
+1. Wechsele ins Verzeichnis `webapp` Deines lokalen Clones.
+2. Kopiere die Datei `config_dist.py` zu `config.py`.
+3. Bearbeite die Datei `config.py` und sorge dafür, dass diese Einstellungen passend zu Deiner Umgebung gesetzt sind:
 
         BASE_URL = 'http://localhost:8080/'
         BASE_PATH = '/pfad/zum/lokalen/clone/webapp'
         SOLR_URL = 'http://localhost:8983/solr'
         cache = False
 
-### JavaScript-Verweise im Haupt-Template anpassen
-In der Produktionsumbegung sind aus Gründen der Performance mehrere JavaScript-Dateien zu einer compact_XXX.js zusammengefasst. Für die Entwicklung musst du die Originale wieder einkommentieren. Bearbeite dafür die Datei `webapp/templates/layout.html`. Anstelle einer Zeile wie dieser hier...
-
-      <script type="text/javascript" src="/static/js/compact_201201302117.js"></script>
-
-...brauchst Du dies:
-
-      <script type="text/javascript" src="/static/js/leaflet_0.3.min.js"></script>
-      <script type="text/javascript" src="/static/js/jquery.ajaxq.js"></script>
-      <script type="text/javascript" src="/static/js/script.js"></script>
-
 ### Webapp starten
 
-1. Wechsele in der Konsole in den `webapp` Ordner, den Du via git ausgecheckt hast.
+1. Falls Du Dich noch nicht dort befindest, wechsele in der Konsole in das `webapp` Verzeichnis Deines lokalen Clones.
 2. Führe das Kommando `python ./dispatch.py` aus.
 3. Öffne die URL [http://localhost:8080/](http://localhost:8080/) im Browser.
+
+Nun müsstest Du im Browser die Startseite von Offenes Köln, gehostet auf Deinem Rechner, vorfinden.
