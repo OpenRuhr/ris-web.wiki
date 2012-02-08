@@ -70,10 +70,25 @@ Du solltest nach erfolgreichem Start auf der Konsole diesen Hinweis sehen:
 
         [...] INFO::Started SocketConnector@0.0.0.0:8983
 
-Damit läuft Solr auf Port 8983.
+Damit läuft Solr auf dem vorkonfigurierten Port 8983. Die Konsole bleibt offen, auf ihr werden Infos und Fehlermeldungen geloggt.
 
 ### Daten mit Solr indexieren
-Damit die Suche funktionieren kann, muss ein Suchindex aufgebaut werden.
+Solr benötigt einen Index, in dem gesucht werden kann. Diesen bauen wir nun auf.
+
+1. Wechsele in das Verzeichnis `scripts` innerhalb Deines lokalen Clones.
+
+2. Kopiere die Datei `config_dist.py` in `config.py`.
+
+        cp config_dist.py config.py
+
+3. Passe gegebenenfalls die Inhalte von `config.py` an Deine Umgebung an.
+
+4. Starte den Import mit dem Script `solr_import.py`.
+
+        python ./solr_import.py
+
+Das kann je nach Rechenleistung ca. eine Stunde dauern. Der Fortschritt wird Dir an der Konsole ausgegeben.
+
 
 _**TODO: Diesen schritt dokumentieren**_
 
