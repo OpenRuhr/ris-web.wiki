@@ -2,28 +2,41 @@ Die Offenes Köln API soll eine nachvollziehbare und wohlüberlegte Terminologie
 
 _Die Angaben beziehen sich auf das Release am 28. Februar, sind also noch nicht gültig._
 
-document: Vorlage (Antrag, Mitteilung, Beschlussvorlage, ...)
+### document
+Vorlage (Antrag, Mitteilung, Beschlussvorlage, ...)
 
-id: TODO
+### id
+TODO. Bislang ist noch nicht klar, ob es den Begriff "id" in der API noch geben wird, da verschiedene IDs für verschiedene Dinge im Umlauf sind.
 
-lat: Latitude bzw. Breitengrad
+### lat
+Latitude bzw. Breitengrad-Komponente einer Geo-Koordinate
 
-lon: Longitude bzw. Längengrad
+### lon
+Longitude bzw. Längengrad-Komponente einer Geo-Koordinate
 
-location: Geo-Koordinate lat,long
+### location
+Ein Geo-Koordinatenpaar aus lat und long
 
-q: Freie(r) Suchbegriff(e)
+### q
+Freier Suchbegriff bzw. Suchbegriffe
 
-radius: Radius um einen Punkt, in Metern
+### radius
+Radius um einen Punkt (eine location), immer in Metern
 
-reference: vormals "aktenzeichen"
+### reference
+Die Kennung eines Dokuments (document), z.B: `AN/1234/2011`. Üblicherweise ist dies eindeutig, d.h. zu den meisten Werten gibt es nur ein Dokument. In der Praxis (Kölner Ratsinformationssystem) gibt es jedoch auch Fälle, wo mehrere Dokumente dieselbe Kennung haben. Warum das so ist, bleibt ein Rätsel.
 
-return: Bestimmt, welche Eigenschaften ausgegeben werden sollen. Ehem. "contain"
+### return
+Bestimmt, welche Eigenschaften beim Aufruf einer API-Methode ausgegeben werden sollen. Welche Eigenschaften hier angegeben werden können, ist den Beschreibungen der jeweiligen API-Methode zu entnehmen.
 
-session: HTTP-Sitzung
+### street
+Straße, Platze oder Weg
 
-street: Name von Straße, Platz oder Weg
+### usersession
+HTTP-Sitzung eines Nutzers, nicht zu verwechseln mit `session`
 
-term: Stichwort
+### term
+Stichwort
 
-thumbnail: Vorschaubild für einen Dokumenten-Anhang
+### thumbnail
+Vorschaubild für einen Dokumenten-Anhang
