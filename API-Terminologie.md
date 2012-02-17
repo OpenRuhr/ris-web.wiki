@@ -32,11 +32,11 @@ Bestimmt, welche Eigenschaften beim Aufruf einer API-Methode ausgegeben werden s
 ### street
 Straße, Platze oder Weg
 
-### usersession
-HTTP-Sitzung eines Nutzers, nicht zu verwechseln mit `session`
-
 ### term
 Stichwort
+
+### usersession
+HTTP-Sitzung eines Nutzers, nicht zu verwechseln mit `session`
 
 ### thumbnail
 Vorschaubild für einen Dokumenten-Anhang
