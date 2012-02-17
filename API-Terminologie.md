@@ -29,6 +29,9 @@ Longitude bzw. Längengrad-Komponente einer Geo-Koordinate
 ### location
 Ein Geo-Koordinatenpaar aus lat und long
 
+### output
+Bestimmt, welche Eigenschaften beim Aufruf einer API-Methode ausgegeben werden sollen. Welche Eigenschaften hier angegeben werden können, ist den Beschreibungen der jeweiligen API-Methode zu entnehmen.
+
 ### q
 Freier Suchbegriff bzw. Suchbegriffe
 
@@ -37,9 +40,6 @@ Radius um einen Punkt (eine location), immer in Metern
 
 ### reference
 Die Kennung eines Dokuments (document), z.B: `AN/1234/2011`. Üblicherweise ist dies eindeutig, d.h. zu den meisten Werten gibt es nur ein Dokument. In der Praxis (Kölner Ratsinformationssystem) gibt es jedoch auch Fälle, wo mehrere Dokumente dieselbe Kennung haben. Warum das so ist, bleibt ein Rätsel.
-
-### return
-Bestimmt, welche Eigenschaften beim Aufruf einer API-Methode ausgegeben werden sollen. Welche Eigenschaften hier angegeben werden können, ist den Beschreibungen der jeweiligen API-Methode zu entnehmen.
 
 ### street
 Straße, Platze oder Weg
