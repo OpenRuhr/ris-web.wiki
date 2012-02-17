@@ -2,6 +2,18 @@ Die Offenes Köln API soll eine nachvollziehbare und wohlüberlegte Terminologie
 
 _Die Angaben beziehen sich auf das Release am 28. Februar, sind also noch nicht gültig._
 
+### agendaitem
+Ein Tagesordnungspunkt einer Sitzung
+
+### attachment
+Anlage bzw. Anhang eines Dokuments, z.B. eine PDF-Datei.
+
+### committee
+Ein Gremium
+
+### consultation
+Beratung eines Themas in einer Sitzung.
+
 ### document
 Vorlage (Antrag, Mitteilung, Beschlussvorlage, ...)
 
