@@ -10,7 +10,7 @@ Dies ist eine Work-in-Progress Dokumentation dazu, wie Du lokal an der Webapplik
 * Python Umgebung. Auf dem offeneskoeln.de Server läuft der Code unter der Python-Version 2.5.2, es können aber auch andere Versionen wie z.B. 2.7 funktionieren.
 * MySQL Server. Auf dem Server läuft Version 5.0.51a.
 * Java Runtime Environment
-* Festplatten-Platz: Etwa 650 MB für die MySQL-Datenbank und 400 MB für den Solr Index.
+* Festplatten-Platz: Etwa 650 MB für die MySQL-Datenbank und 400 MB für den Solr Index. Solltest Du auch die Dokumente und Thumbnails lokal ablegen wollen, benötigst Du zusätzlich mind. 13 GB für die Dokumente und 10 GB für die Thumbnails (Stand Februar 2012).
 
 ### Git Repository clonen
 Du führst in dem Ordner, in dem Du Deinen lokalen Clone ablegen möchtest, dieses Kommando aus:
