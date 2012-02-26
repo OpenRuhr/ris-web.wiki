@@ -44,3 +44,12 @@ Gibt alle Vorlagentexte mit den Gremien, aus denen die Vorlagen stammen, aus. Ka
 		AND committee_title LIKE "Bezirksvertretung%"
     ORDER BY committees.committee_id
     LIMIT 10000
+
+### Entfernte Dokumente
+
+    SELECT 
+        attachment_exclusions.attachment_id, excluded_since, reason_code, reason_text, 
+        attachment_mimetype, attachment_filename, LENGTH(attachment_content) AS attachment_content_length
+    FROM attachment_exclusions
+    LEFT JOIN attachments ON attachment_exclusions.attachment_id=attachments.attachment_id
+    ORDER BY excluded_since
