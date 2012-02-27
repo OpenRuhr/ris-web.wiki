@@ -48,8 +48,10 @@ Gibt alle Vorlagentexte mit den Gremien, aus denen die Vorlagen stammen, aus. Ka
 ### Entfernte Dokumente
 
     SELECT 
-        attachment_exclusions.attachment_id, excluded_since, reason_code, reason_text, 
-        attachment_mimetype, attachment_filename, LENGTH(attachment_content) AS attachment_content_length
+    request_id, submission_id, attachment_exclusions.attachment_id, attachment_mimetype, 
+        attachment_filename, excluded_since, reason_code, reason_text
     FROM attachment_exclusions
     LEFT JOIN attachments ON attachment_exclusions.attachment_id=attachments.attachment_id
+    LEFT JOIN requests2attachments ON requests2attachments.attachment_id=attachment_exclusions.attachment_id
+    LEFT JOIN submissions2attachments ON submissions2attachments.attachment_id=attachment_exclusions.attachment_id
     ORDER BY excluded_since
