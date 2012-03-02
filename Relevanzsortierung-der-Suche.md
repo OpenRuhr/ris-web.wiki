@@ -6,6 +6,8 @@ Relevanz steht für die Wichtigkeit eines Treffers in Bezug auf die Suchabfrage.
 
 Im Sinne der Suchfunktion ist die Relevanz eine Fließkomma-Zahl, wobei 0 für die kleinste mögliche Relevanz steht. Nach oben ist der Wert nicht begrenzt.
 
+Die Sortierung nach Relevanz ist eine absteigende Sortierung nach dem Relevanzwert, der bewirken soll, dass Nutzer am Anfang des Suchergebnisses die Treffer vorfinden, die am besten zur Suche passen.
+
 ## Nicht-technische Zusammenfassung
 
 Je nachdem, wie oft und in welchen Feldern innerhalb eines Dokuments der gesuchte Begriff vorkommt, ist die Relevanz höher. Vorkommnisse im Feld "title" (Dokumententitel) werden dabei stärker bewertet als die im Volltext des Dokuments.
