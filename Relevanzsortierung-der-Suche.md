@@ -67,9 +67,7 @@ Zeile 15 entspricht prinzipiell Zeile 7.
 
 ## Probleme der Relevanz-Berechnung und mögliche zukünftige Relevanz-Kriterien
 
-Aktuell (Stand März 2012) wird die Relevanz, wie oben beschrieben, ausschließlich in Bezug auf die jeweilige Suchabfrage berechnet. Es gibt jedoch Gründe, absolute Relevanz-Kriterien für die Berechnung zu bedenken und mit einzubeziehen, um eher das nach vorne zu holen, was tatsächlich wichtig ist.
-
-Zum Beispiel darf angenommen werden, dass aktuelle Dokumente wichtiger sind als solche, die vier Jahre alt sind.
+Aktuell (Stand März 2012) wird die Relevanz, wie oben beschrieben, ausschließlich in Bezug auf die jeweilige Suchabfrage berechnet. Es gibt jedoch Gründe, absolute Relevanz-Kriterien für die Berechnung zu bedenken und mit einzubeziehen, um eher das nach vorne zu holen, was tatsächlich wichtig ist. Beispielsweise darf angenommen werden, dass aktuelle Dokumente wichtiger sind als solche, die vier Jahre alt sind.
 
 Dazu gibt es einen Blog-Beitrag mit Ideen, welche Kriterien einfließen könnten:
 
