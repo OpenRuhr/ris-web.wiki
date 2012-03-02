@@ -10,9 +10,9 @@ Im Sinne der Suchfunktion ist die Relevanz eine Fließkomma-Zahl, wobei 0 für d
 
 Je nachdem, wie oft und in welchen Feldern innerhalb eines Dokuments der gesuchte Begriff vorkommt, ist die Relevanz höher. Vorkommnisse im Feld "title" (Dokumententitel) werden dabei stärker bewertet als die im Volltext des Dokuments.
 
-## Berechnung der Relevanz
+## Berechnung der Relevanz bei der Suchabfrage
 
-Die Relevanz eines Dokuments wird immer passend zu einer Suchabfrage berechnet. Sobald alle Dokumente, die zur Suchabfrage passen, ermittelt wurden, wird für diese Dokumente die Relevanz in Bezug auf die Suchabfrage ermittelt.
+Die Relevanz eines Dokuments wird immer passend zu einer Suchabfrage berechnet (Dies gilt zumindest aktuell, Stand März 2012 und könnte sich eines Tages ändern. Mehr dazu unten.). Sobald alle Dokumente, die zur Suchabfrage passen, ermittelt wurden, wird für diese Dokumente die Relevanz in Bezug auf die Suchabfrage ermittelt.
 
 Die Suche hinter offenes Köln basiert auf Apache Solr. Die Ermittlung der Relevanz geschieht momentan (Stand März 2012) weitgehend nach Solr-Standard.
 
@@ -62,3 +62,13 @@ Zeile 11: Während sich die Zeilen 2 bis 10 mit dem Feld "title" beschäftigten,
 Zeile 12 entspricht prinzipiell Zeile 3, nur dass hier kein Boost konfiguriert ist. Es handelt sich also wieder um das Produkt aus "inverse document frequency" und der Konstante queryNorm.
 
 Zeile 15 entspricht prinzipiell Zeile 7.
+
+## Probleme der Relevanz-Berechnung und mögliche zukünftige Relevanz-Kriterien
+
+Aktuell (Stand März 2012) wird die Relevanz, wie oben beschrieben, ausschließlich in Bezug auf die jeweilige Suchabfrage berechnet. Es gibt jedoch Gründe, absolute Relevanz-Kriterien für die Berechnung zu bedenken und mit einzubeziehen, um eher das nach vorne zu holen, was tatsächlich wichtig ist.
+
+Zum Beispiel darf angenommen werden, dass aktuelle Dokumente wichtiger sind als solche, die vier Jahre alt sind.
+
+Dazu gibt es einen Blog-Beitrag mit Ideen, welche Kriterien einfließen könnten:
+
+http://blog.offeneskoeln.de/post/17371169122/spreu-vom-weizen-trennen-relevanz-sortierung
