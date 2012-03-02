@@ -16,37 +16,49 @@ Die Relevanz eines Dokuments wird immer passend zu einer Suchabfrage berechnet. 
 
 Die Suche hinter offenes Köln basiert auf Apache Solr. Die Ermittlung der Relevanz geschieht momentan (Stand März 2012) weitgehend nach Solr-Standard.
 
-Die Debugging-Ausgabe von Solr gibt beispielhaft Aufschluss über die Berechnung der Relevanz für ein Dokument bei einer Suche nach "fahrrad". 
+Die Debugging-Ausgabe von Solr gibt beispielhaft Aufschluss über die Berechnung der Relevanz für das [Dokument 4972/2011](http://offeneskoeln.de/dokumente/4972-2011/) bei einer Suche nach "fahrrad". 
 
-    1   3.8882058 = (MATCH) max of:
-    2       3.8882058 = (MATCH) weight(title:fahrrad^3.0 in 848), product of:
-    3           0.99999994 = queryWeight(title:fahrrad^3.0), product of:
-    4               3.0 = boost
-    5               7.776412 = idf(docFreq=11, maxDocs=10523)
-    6               0.04286467 = queryNorm
-    7           3.888206 = (MATCH) fieldWeight(title:fahrrad in 848), product of:
-    8               1.0 = tf(termFreq(title:fahrrad)=1)
-    9               7.776412 = idf(docFreq=11, maxDocs=10523)
-   10               0.5 = fieldNorm(field=title, doc=848)
-   11       0.079817794 = (MATCH) weight(text:fahrrad in 848), product of:
-   12           0.20528094 = queryWeight(text:fahrrad), product of:
-   13               4.7890477 = idf(docFreq=237, maxDocs=10523)
-   14               0.04286467 = queryNorm
-   15           0.38882223 = (MATCH) fieldWeight(text:fahrrad in 848), product of:
-   16               1.7320508 = tf(termFreq(text:fahrrad)=3)
-   17               4.7890477 = idf(docFreq=237, maxDocs=10523)
-   18               0.046875 = fieldNorm(field=text, doc=848)
+        1   3.8882058 = (MATCH) max of:
+        2       3.8882058 = (MATCH) weight(title:fahrrad^3.0 in 848), product of:
+        3           0.99999994 = queryWeight(title:fahrrad^3.0), product of:
+        4               3.0 = boost
+        5               7.776412 = idf(docFreq=11, maxDocs=10523)
+        6               0.04286467 = queryNorm
+        7           3.888206 = (MATCH) fieldWeight(title:fahrrad in 848), product of:
+        8               1.0 = tf(termFreq(title:fahrrad)=1)
+        9               7.776412 = idf(docFreq=11, maxDocs=10523)
+       10               0.5 = fieldNorm(field=title, doc=848)
+       11       0.079817794 = (MATCH) weight(text:fahrrad in 848), product of:
+       12           0.20528094 = queryWeight(text:fahrrad), product of:
+       13               4.7890477 = idf(docFreq=237, maxDocs=10523)
+       14               0.04286467 = queryNorm
+       15           0.38882223 = (MATCH) fieldWeight(text:fahrrad in 848), product of:
+       16               1.7320508 = tf(termFreq(text:fahrrad)=3)
+       17               4.7890477 = idf(docFreq=237, maxDocs=10523)
+       18               0.046875 = fieldNorm(field=text, doc=848)
 
-Um diese Zusammensetzung erklären, muss man die einzelnen Komponenten etwas näher erläutern.
+Um diese Zusammensetzung zu erklären, gehen wir Zeile für Zeile auf die einzelnen Komponenten ein.
 
-In der ersten Zeile ist aDas Dokument hat resultierend einen Relevanzwert von 3.8882058.
+In Zeile 1 ist der resultierende Relevanzwert des Treffers von 3.8882058 zu sehen. Dieser ist der höhere der beiden Werte aus den Zeilen 2 und 11, also der aus Zeile 2.
 
-* boost: Dies ist ein konfigurierter Multiplikator, der je Feld angewandt wird. Hier ist ein Boost von 3.0 für das Feld "title" festgelegt. Die anderen Felder haben keinen Boost.
-* idf:
-* queryNorm: 
+Zeile 2 ist der Relevanzwert aufgrund des Vorkommnisses des Begriffs "fahrrad" im Titel des Dokuments. Der Wert ist das Produkt aus den Werten in Zeile 3 und 7.
 
+Zeile 3 ist das Produkt aus den Zeilen 4, 5 und 6.
 
+Zeile 4 zeigt den konfigurierten "Boost" für das Titel-Feld an.
 
+Zeile 5 und 9 ist die IDF bzw. "inverse document frequency". Dieser Wert sorgt dafür, dass Vorkommnisse von selteneren Begriffen höher gewichtet werden als solche von häufig vorkommenden Begriffen.
 
-* Es werden alle Eigenschaften eines Dokuments herangezogen, die den gesuchten Begriff enthalten. Also zum Beispiel der Titel, der Typ und der Inhalt des Dokuments.
-* Für jedes Feld, in dem der gesuchte Begriff enthalten ist, wird die Treffer-Dichte ermittelt. 
+Zeile 6 und 14 enthält die queryNorm. Das ist ein Faktor, der für alle Dokumente im Ergebnis einer Suchabfrage identisch ist und somit keinen Einfluss auf die relative Relevanz hat. er ist dazu da, die Multiplikatoren in einem bestimmten Bereich zu halten, um die Fließkomma-Genauigkeit zu erhalten.
+
+Zeile 7 ist das Produkt aus den Zeilen 8, 9 und 10.
+
+Zeile 8 bzw die "tf" oder "term frequency" ist die Häufigkeit des gesuchten Begriffs im Feld "title".
+
+Zeile 10 zeigt den Wert für fieldNorm. Dieser Wert wiederum wird auf Basis einer etwas komplexeren Funktion ermittelt. Zum einen wird hier die Anzahl der Treffer im Feld (siehe tf in Zeile 8) in Bezug zur Gesamtzahl der Begriffe im Feld gesetzt. Das Beispieldokument hat den Titel "Parkordnung für Fahrräder und motorisierte Zweiräder". Daraus werden nach Grundformreduktion etc. die vier Begriffe "parkordnung", "fahrrad", "motorisiert", und "zweirad" in den Index übernommen. Die Anzahl der Begriffe im Feld ist also 4. Der resultierende Wert von fieldNorm=0.5 ergibt sich aus der Anzahl der Vorkommnisse (1) geteilt durch die Wurzel aus der Anzahl der Begriffe (4).
+
+Zeile 11: Während sich die Zeilen 2 bis 10 mit dem Feld "title" beschäftigten, kommt in Zeile 11 bis 18 nun das Feld "text" an die Reihe. In diesem Feld befindet sich der gesamte Text eines Dokuments, einschließlich dem Volltext der Anhänge des Dokuments. Der Wert in Zeile 11 ist das Produkt aus den Zeilen 12 und 15.
+
+Zeile 12 entspricht prinzipiell Zeile 3, nur dass hier kein Boost konfiguriert ist. Es handelt sich also wieder um das Produkt aus "inverse document frequency" und der Konstante queryNorm.
+
+Zeile 15 entspricht prinzipiell Zeile 7.
