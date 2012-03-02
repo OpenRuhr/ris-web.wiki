@@ -1,0 +1,1 @@
+Diese Seite soll zukünftig detailliert darüber informieren, wie die Sortierung nach "Relevanz" bei der Suche auf offeneskoeln.de genau funktioniert.
