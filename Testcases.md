@@ -14,3 +14,7 @@ Placefinder findet zwei Orte zur Auswahl, beide mit neighborhood="Innenstadt", a
 
 1. 50.942135,6.955932
 2. 50.943110,6.955966
+
+## Dokumenten-Detailseite
+
+* http://offeneskoeln.de/dokumente/5390-2008/ - Viele lange Anhänge
