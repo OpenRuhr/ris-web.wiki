@@ -12,8 +12,19 @@ http://blog.offeneskoeln.de/post/17758808220/gescannte-dokumente-fur-die-suche-e
 
 ## Was benötigt wird
 
+Wenn Selbermachen die Lösung sein soll:
+
 * Knowhow zum Trainieren von Tesseract
-* Testdokumente, die manuell erfasst wurden, zum Quantifizieren der Qualität
+* Ein Automatisierungsscript, dass verschiedene Funktionen in einem Schritt durchführt: (1) Mehrseitige Bilddokumente (i.d.R. PDFs, aber nicht ausschließlich) in Grafiken (z.B. TIF, PNG) umwandeln, (2) Bilder durch Texterkennung verarbeiten, (3) Texte zusammenfügen
+
+Alternativ:
+
+* Ein freier OCR Webservice
+
+In jedem Fall:
+
+* Testdokumente, die manuell erfasst wurden, zum Quantifizieren der Qualität der verwendeten Texterkennung und zum Vergleichen
+
 
 ## Tesseract kompilieren auf Ubuntu
 
