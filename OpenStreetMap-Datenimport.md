@@ -5,21 +5,23 @@ Offenes Köln greift auf bestimmte Daten des OpenStreetMap Projekts zurück. Die
 * osmosis
 * osmfilter
 
-    # Neue Datei herunterladen (falls vorhanden)
-    wget -N http://download.geofabrik.de/osm/europe/germany/nordrhein-westfalen/koeln-regbez.osm.bz2
-    bunzip2 --keep koeln-regbez.osm.bz2
+## Ablauf
 
-    multipolygon.py -r 62578 -m koeln-kreisgrenze.poly
+        # Neue Datei herunterladen (falls vorhanden)
+        wget -N http://download.geofabrik.de/osm/europe/germany/nordrhein-westfalen/koeln-regbez.osm.bz2
+        bunzip2 --keep koeln-regbez.osm.bz2
 
-    # Daten einschraenken auf Stadt- bzw. Kreisgrenze
-    osmosis --read-xml file="koeln-regbez.osm" \
-	--bounding-polygon file="koeln-kreisgrenze.poly"  \
-	--write-xml file="koeln-gefiltert-auf-kreisgrenze.osm"
+        multipolygon.py -r 62578 -m koeln-kreisgrenze.poly
 
-    # Eingeschraenkte Koeln-Datei filtern auf Strassen
-    osmfilter koeln-gefiltert-auf-kreisgrenze.osm \
-	--keep="highway=primary =secondary =tertiary =residential =unclassified =road =living-street =pedestrian" \
-	--drop-author --drop-version > koeln-nur-strassen.osm
+        # Daten einschraenken auf Stadt- bzw. Kreisgrenze
+        osmosis --read-xml file="koeln-regbez.osm" \
+	    --bounding-polygon file="koeln-kreisgrenze.poly"  \
+	    --write-xml file="koeln-gefiltert-auf-kreisgrenze.osm"
+
+        # Eingeschraenkte Koeln-Datei filtern auf Strassen
+        osmfilter koeln-gefiltert-auf-kreisgrenze.osm \
+	    --keep="highway=primary =secondary =tertiary =residential =unclassified =road =living-street =pedestrian" \
+	    --drop-author --drop-version > koeln-nur-strassen.osm
     
-    # Variante nur mit Ways erstellen
-    osmfilter koeln-nur-strassen.osm --drop-nodes > koeln-nur-strassen-ways.osm 
+        # Variante nur mit Ways erstellen
+        osmfilter koeln-nur-strassen.osm --drop-nodes > koeln-nur-strassen-ways.osm
