@@ -1,5 +1,19 @@
 Dies ist eine Notizensammlung zum Thema OCR / Texterkennung in gescannten Dokumenten. Aktuell (Stand März 2012) ist bei Offenes Köln noch keine OCR im Einsatz. Es hat jedoch ein paar Versuche mit Tesseract-OCR gegeben, die vielversprechend sind.
 
+Mehr zu den Versuchen im Blog:
+
+http://blog.offeneskoeln.de/post/17758808220/gescannte-dokumente-fur-die-suche-erschliessen
+
+## Offene Fragen
+
+* Reicht die Qualität aus, um die Suche zu verbessern?
+* Wie kann man die Ergebnisse noch verbessern? Kann man tesseract noch speziell trainieren, damit es die verwendeten Ausdrücke besser erkennt?
+* Wie soll die OCR-Funktionalität integriert werden? Prinzipiell sollte sie dann ausgeführt werden, wenn neue Dokumente ins System geladen werden, als vom Scraper initiiert. Aber die OCR-Funktion ist von so universellem Interesse, dass ein eigenes Open-Source-Projekt mit Webservice gerechtfertigt wäre.
+
+## Was benötigt wird
+
+* Knowhow zum Trainieren von Tesseract
+
 ## Tesseract kompilieren auf Ubuntu
 
 Nach mehreren Versuchen scheint es so, dass Tesseract nur mit der neusten Version aus SVN lauffähig ist (ausprobiert von Marian im Feb 2012). Einige dependencies müssen zuvor installiert werden:
