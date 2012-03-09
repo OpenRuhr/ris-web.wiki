@@ -28,6 +28,6 @@ Du kannst auf zwei Wegen weitere Synonyme beisteuern. Entweder Du mailst sie an 
 
 Wir haben ein [Video auf Youtube](http://www.youtube.com/watch?v=naiRjD3aLpM), dass Dir das ganze in unter fünf Minuten erklärt.
 
-## Stoppworte für die Stichwortliste erfassen
+## Stoppworte und Synonyme für die Stichwortliste erfassen
 
 TODO
