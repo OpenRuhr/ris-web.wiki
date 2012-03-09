@@ -13,6 +13,7 @@ http://blog.offeneskoeln.de/post/17758808220/gescannte-dokumente-fur-die-suche-e
 ## Was benötigt wird
 
 * Knowhow zum Trainieren von Tesseract
+* Testdokumente, die manuell erfasst wurden, zum Quantifizieren der Qualität
 
 ## Tesseract kompilieren auf Ubuntu
 
