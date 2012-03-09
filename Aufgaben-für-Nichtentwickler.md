@@ -18,4 +18,4 @@ Mehr dazu hier: http://blog.offeneskoeln.de/post/17758808220/gescannte-dokumente
 
 ### Zeitungsartikel und andere urheberrechtlich geschützte Dokumente melden
 
-Wenn Du in den Dokumenten auf Zeitungsausschnitte oder vollständig kopierte Presseartikel stößt, gib bitte Bescheid. Diese stellen ein Abmahnrisiko dar.
+Wenn Du in den Dokumenten auf Zeitungsausschnitte oder vollständig kopierte Presseartikel stößt, gib bitte Bescheid. Diese stellen ein Abmahnrisiko dar. Bitte maile die URL der betroffenen Datei an kontakt@offeneskoeln.de.
