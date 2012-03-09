@@ -9,6 +9,7 @@ Offenes Köln greift auf bestimmte Daten des OpenStreetMap Projekts zurück. Die
 
         # Neue Datei herunterladen (falls vorhanden)
         wget -N http://download.geofabrik.de/osm/europe/germany/nordrhein-westfalen/koeln-regbez.osm.bz2
+        
         bunzip2 --keep koeln-regbez.osm.bz2
 
         multipolygon.py -r 62578 -m koeln-kreisgrenze.poly
