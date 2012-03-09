@@ -30,4 +30,6 @@ Wir haben ein [Video auf Youtube](http://www.youtube.com/watch?v=naiRjD3aLpM), d
 
 ## Stoppworte und Synonyme für die Stichwortliste erfassen
 
-TODO
+Hierzu gibt es einen ausführlichen Blogbeitrag: http://blog.offeneskoeln.de/post/19006750619/gepflegte-stichworte
+
+Technisch funktioniert das praktisch so wie die Bearbeitung der Synonyme, wie sie im zuvor erwähnten Video erklärt wird. Nur die Schreibweise ist in beiden Dateien leicht unterschiedlich.
