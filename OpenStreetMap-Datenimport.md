@@ -40,13 +40,14 @@ Die Reduktion der Daten passiert in mehreren Schritten.
             --bounding-polygon file="koeln-kreisgrenze.poly"  \
             --write-xml file="koeln.osm"
 
+        # große, entpackte osm-Datei wieder löschen
+        rm koeln-regbez.osm
+
         # Eingeschraenkte Koeln-Datei filtern auf Strassen
         osmfilter koeln.osm \
             --keep="highway=primary =secondary =tertiary =residential =unclassified =road =living-street =pedestrian" \
             --drop-author --drop-version > koeln-nur-strassen.osm
 
-        # große, entpackte osm-Datei wieder löschen
-        rm koeln-regbez.osm
 
 ### Import
 
