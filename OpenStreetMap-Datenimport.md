@@ -22,33 +22,33 @@ Die Reduktion der Daten passiert in mehreren Schritten.
 
 ### Stadtgrenze als Datei ablegen
 
-        # Die Kölner Stadt- bzw. Stadtkreisgrenze hat die relation-ID 62578.
-        # Siehe http://www.openstreetmap.org/browse/relation/62578
-        multipolygon.py -r 62578 -m koeln-kreisgrenze.poly
+    # Die Kölner Stadt- bzw. Stadtkreisgrenze hat die relation-ID 62578.
+    # Siehe http://www.openstreetmap.org/browse/relation/62578
+    multipolygon.py -r 62578 -m koeln-kreisgrenze.poly
 
 ### Aktuelle OSM-Daten herunter laden
 
-        # Neue Datei herunterladen (falls vorhanden)
-        wget -N http://download.geofabrik.de/osm/europe/germany/nordrhein-westfalen/koeln-regbez.osm.bz2
+    # Neue Datei herunterladen (falls vorhanden)
+    wget -N http://download.geofabrik.de/osm/europe/germany/nordrhein-westfalen/koeln-regbez.osm.bz2
         
-        bunzip2 --keep koeln-regbez.osm.bz2
+    bunzip2 --keep koeln-regbez.osm.bz2
 
 ### Daten filtern
 
-        # Daten einschraenken auf Stadt- bzw. Kreisgrenze
-        osmosis --read-xml file="koeln-regbez.osm" \
-            --bounding-polygon file="koeln-kreisgrenze.poly"  \
-            --write-xml file="koeln.osm"
+    # Daten einschraenken auf Stadt- bzw. Kreisgrenze
+    osmosis --read-xml file="koeln-regbez.osm" \
+        --bounding-polygon file="koeln-kreisgrenze.poly"  \
+        --write-xml file="koeln.osm"
 
-        # große, entpackte osm-Datei wieder löschen
-        rm koeln-regbez.osm
+    # große, entpackte osm-Datei wieder löschen
+    rm koeln-regbez.osm
 
-        # Eingeschraenkte Koeln-Datei filtern auf Strassen
-        osmfilter koeln.osm \
-            --keep="highway=primary =secondary =tertiary =residential =unclassified =road =living-street =pedestrian" \
-            --drop-author --drop-version > koeln-nur-strassen.osm
+    # Eingeschraenkte Koeln-Datei filtern auf Strassen
+    osmfilter koeln.osm \
+        --keep="highway=primary =secondary =tertiary =residential =unclassified =road =living-street =pedestrian" \
+        --drop-author --drop-version > koeln-nur-strassen.osm
 
 
 ### Import
 
-        python osm-node-import.py koeln-nur-strassen.osm
+    python osm-node-import.py koeln-nur-strassen.osm
