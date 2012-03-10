@@ -31,6 +31,9 @@ Offenes Köln greift auf bestimmte Daten des OpenStreetMap Projekts zurück. Die
             --keep="highway=primary =secondary =tertiary =residential =unclassified =road =living-street =pedestrian" \
             --drop-author --drop-version > koeln-nur-strassen.osm
 
+        # große, entpackte osm-Datei wieder löschen
+        rm koeln-regbez.osm
+
 ### Import
 
         python osm-node-import.py koeln-nur-strassen.osm
