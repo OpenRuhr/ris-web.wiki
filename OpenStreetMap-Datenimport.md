@@ -4,6 +4,7 @@ Offenes Köln greift auf bestimmte Daten des OpenStreetMap Projekts zurück. Die
 * [multipoligon.py](https://github.com/werner2101/python-osm/blob/master/src/osm/multipolygon.py) aus dem [python-osm](https://github.com/werner2101/python-osm/) Paket
 * osmosis
 * osmfilter
+* osm-node-import.py Script
 
 ## Ablauf
 
@@ -30,5 +31,6 @@ Offenes Köln greift auf bestimmte Daten des OpenStreetMap Projekts zurück. Die
             --keep="highway=primary =secondary =tertiary =residential =unclassified =road =living-street =pedestrian" \
             --drop-author --drop-version > koeln-nur-strassen.osm
 
-        # Variante nur mit Ways erstellen
-        osmfilter koeln-nur-strassen.osm --drop-nodes > koeln-nur-strassen-ways.osm
+### Import
+
+        python osm-node-import.py koeln-nur-strassen.osm
