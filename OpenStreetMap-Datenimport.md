@@ -7,12 +7,18 @@ Offenes Köln greift auf bestimmte Daten des OpenStreetMap Projekts zurück. Die
 
 ## Ablauf
 
+### Stadtgrenze als Datei ablegen
+
+        multipolygon.py -r 62578 -m koeln-kreisgrenze.poly
+
+### Aktuelle OSM-Daten herunter laden
+
         # Neue Datei herunterladen (falls vorhanden)
         wget -N http://download.geofabrik.de/osm/europe/germany/nordrhein-westfalen/koeln-regbez.osm.bz2
         
         bunzip2 --keep koeln-regbez.osm.bz2
 
-        multipolygon.py -r 62578 -m koeln-kreisgrenze.poly
+### Daten filtern
 
         # Daten einschraenken auf Stadt- bzw. Kreisgrenze
         osmosis --read-xml file="koeln-regbez.osm" \
