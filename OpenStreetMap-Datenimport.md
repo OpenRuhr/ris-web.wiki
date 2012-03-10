@@ -5,6 +5,7 @@ Offenes Köln greift auf bestimmte Daten des OpenStreetMap Projekts zurück. Die
 * osmosis
 * osmfilter
 * osm-node-import.py Script
+* Die [geo_* Tabellen](https://github.com/marians/offeneskoeln/blob/master/db/geo.sql) müssen in der Datenbank vorhanden sein.
 
 ## Ablauf
 
