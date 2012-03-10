@@ -1,4 +1,4 @@
-Offenes Köln greift auf bestimmte Daten des OpenStreetMap (OSM) Projekts zurück. Diese werden in die Datenbank von Offenes Köln importiert. Hier wird beschrieben, wie der Import funktioniert.
+Offenes Köln greift auf bestimmte Daten des [OpenStreetMap](http://www.openstreetmap.org/) (OSM) Projekts zurück. Diese werden in die Datenbank von Offenes Köln importiert. Hier wird beschrieben, wie der Import funktioniert.
 
 ## Zusammenfassung
 Für Offenes Köln werden alle Straßen des Kölner Stadtgebiets benötigt. Zu jeder Straße gehören in OSM Punkte mit Geo-Koordinaten, im OSM-Jargon "nodes" genannt. Die nodes werden in den OSM-Daten durch Verbindungen, die "ways" genannt werden, zusammen gehalten. Eine Straße in OSM besteht aus einem oder mehreren solcher ways. Diese ways tragen auch die Namen der Straßen.
