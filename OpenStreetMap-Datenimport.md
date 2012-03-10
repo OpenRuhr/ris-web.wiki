@@ -13,8 +13,8 @@ Die Reduktion der Daten passiert in mehreren Schritten.
 
 ## Voraussetzungen
 * [multipoligon.py](https://github.com/werner2101/python-osm/blob/master/src/osm/multipolygon.py) aus dem [python-osm](https://github.com/werner2101/python-osm/) Paket
-* osmosis
-* osmfilter
+* [osmosis](http://wiki.openstreetmap.org/wiki/Osmosis)
+* [osmfilter](http://wiki.openstreetmap.org/wiki/Osmfilter)
 * osm-node-import.py Script
 * Die [geo_* Tabellen](https://github.com/marians/offeneskoeln/blob/master/db/geo.sql) müssen in der Datenbank vorhanden sein.
 
