@@ -13,8 +13,8 @@ Die Reduktion der Daten passiert in mehreren Schritten.
 
 Angewandt werden die so importierten Daten bislang in den beiden folgenden API-Methoden:
 
-[/api/locations](http://offeneskoeln.de/api/#locations)
-[/api/streets](http://offeneskoeln.de/api/#streets)
+* [/api/locations](http://offeneskoeln.de/api/#locations)
+* [/api/streets](http://offeneskoeln.de/api/#streets)
 
 ## Voraussetzungen
 * [multipoligon.py](https://github.com/werner2101/python-osm/blob/master/src/osm/multipolygon.py) aus dem [python-osm](https://github.com/werner2101/python-osm/) Paket
