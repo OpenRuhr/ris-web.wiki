@@ -11,6 +11,11 @@ Die Reduktion der Daten passiert in mehreren Schritten.
 2. Danach werden die übrig bleibenden Daten gefiltert, so dass nur ways übrig bleiben, die Straßen, Plätze und Wege abbilden, mit den dazu gehörenden nodes. Hierbei werden auch weitere nicht benötigte Informationen wie Version und Bearbeiter verworfen.
 3. Im dritten Schritt werden die übrig gebliebenen OSM-Daten in eine für die Datenbankabfragen optimierte Struktur umgewandelt. Hierbei werden noch mal ein paar Daten verworfen, nämlich z.B. Straßen ohne Namen.
 
+Angewandt werden die so importierten Daten bislang in den beiden folgenden API-Methoden:
+
+[/api/locations](http://offeneskoeln.de/api/#locations)
+[/api/streets](http://offeneskoeln.de/api/#streets)
+
 ## Voraussetzungen
 * [multipoligon.py](https://github.com/werner2101/python-osm/blob/master/src/osm/multipolygon.py) aus dem [python-osm](https://github.com/werner2101/python-osm/) Paket
 * [osmosis](http://wiki.openstreetmap.org/wiki/Osmosis)
