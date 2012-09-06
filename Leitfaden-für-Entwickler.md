@@ -35,18 +35,18 @@ Du benötigst virtualenv nicht zwingend. Wenn Du es nutzt, erlaubt es Dir, die P
 
 Um Deine virtuelle Python-Umgebung für Offenes Köln einzurichten, gibst Du an der Kommandozeile im obersten Ordner des repositories folgendes ein:
 
-    `virtualenv venv`
+    virtualenv venv
 
 Um die virtuelle Umgebung zu aktivieren:
 
-    `. venv/bin/activate`
+    . venv/bin/activate
 
 ### Benötigte Python-Module installieren
 
 Wenn Du die virtuelle Umgebung wie oben beschrieben nutzen möchtest, musst Du sie vorher aktiviert haben. Nun kannst Du die benötigten Module wie folgt installieren:
 
-    `pip install web.py`
-    `pip install mysql-python`
+    pip install web.py
+    pip install mysql-python
 
 ### web.py patchen (optional)
 web.py hat ein Problem, das sich nur bemerkbar macht, wenn man die Applikation unter FastCGI und mit URL-Rewriting betreibt. Hierbei wird der Pfad von HTTP-Cookies falsch gesetzt, was dazu führt, dass das Session-Management nicht funktioniert.
