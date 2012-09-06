@@ -47,6 +47,7 @@ Wenn Du die virtuelle Umgebung wie oben beschrieben nutzen möchtest, musst Du s
 
     pip install web.py
     pip install mysql-python
+    pip install solrpy
 
 ### web.py patchen (optional)
 web.py hat ein Problem, das sich nur bemerkbar macht, wenn man die Applikation unter FastCGI und mit URL-Rewriting betreibt. Hierbei wird der Pfad von HTTP-Cookies falsch gesetzt, was dazu führt, dass das Session-Management nicht funktioniert.
