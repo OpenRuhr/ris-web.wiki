@@ -12,6 +12,8 @@ Die numerische ID des Anhangs (attachment), das entfernt werden soll.
 
 * COPYRIGHT: Steht für einen Fall, in dem ein Rechteinhaber die Entfernung veranlasst hat
 * COPYRIGHT_RISK: Dies ist für Fälle, in denen wir vorsorglich entfernen, um nicht belangt werden zu können
+* NONPUBLIC_DOCUMENT: Für Dokumente, die im RIS der Stadt Köln irrtümlich als öffentlich gekennzeichnet wurden
+* PRIVACY: Wenn das Dokument das Recht eines Individuums auf Informationelle Selbstbestimmung verletzt, also unerwünscht private Daten einer Person freigibt.
 
 `reason_text`
 
