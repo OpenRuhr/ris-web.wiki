@@ -8,9 +8,10 @@ Dies ist eine Work-in-Progress Dokumentation dazu, wie Du lokal an der Webapplik
 
 * git Client zum Aus- und Einchecken der Sourcen
 * Python Umgebung. Auf dem offeneskoeln.de Server läuft der Code unter der Python-Version 2.5.2, es können aber auch andere Versionen wie z.B. 2.7 funktionieren.
+* virtualenv
 * MySQL Server. Auf dem Server läuft Version 5.0.51a.
 * Java Runtime Environment
-* Festplatten-Platz: Etwa 650 MB für die MySQL-Datenbank und 400 MB für den Solr Index. Solltest Du auch die Dokumente und Thumbnails lokal ablegen wollen, benötigst Du zusätzlich mind. 13 GB für die Dokumente und 10 GB für die Thumbnails (Stand Februar 2012).
+* Festplatten-Platz: Etwa 650 MB für die MySQL-Datenbank und 400 MB für den Solr Index. Solltest Du auch die Dokumente und Thumbnails lokal ablegen wollen, benötigst Du zusätzlich mind. 15 GB für die Dokumente und 18 GB für die Thumbnails (Stand Februar 2012).
 
 ### Git Repository clonen
 Du führst in dem Ordner, in dem Du Deinen lokalen Clone ablegen möchtest, dieses Kommando aus:
@@ -28,12 +29,24 @@ Ersetze dabei `<dein_github_benutzername>` durch Deinen github.com Benutzernamen
 6. Importiere das Datenbank-Schema des Scrapers von [https://github.com/marians/cologne-ris-scraper/blob/master/setup_mysql.sql](https://github.com/marians/cologne-ris-scraper/blob/master/setup_mysql.sql). Damit werden die eigentlichen RIS-Datentabellen angelegt.
 7. Lade und importiere den aktuellsten Daten-Dump von http://offeneskoeln.de/daten/
 
+### Virtualenv einrichten
+
+Du benötigst virtualenv nicht zwingend. Wenn Du es nutzt, erlaubt es Dir, die Python-Module für Offenes Köln in einer eigenen Umgebung zu installieren und damit nicht Deine globale Python-Umgebung aufzublähen.
+
+Um Deine virtuelle Python-Umgebung für Offenes Köln einzurichten, gibst Du an der Kommandozeile im obersten Ordner des repositories folgendes ein:
+
+    `virtualenv venv`
+
+Um die virtuelle Umgebung zu aktivieren:
+
+    `. venv/bin/activate`
+
 ### Benötigte Python-Module installieren
-Am einfachsten geht das mit easy_install ([setuptools](http://pypi.python.org/pypi/setuptools)).
 
-* `sudo easy_install web.py`
+Wenn Du die virtuelle Umgebung wie oben beschrieben nutzen möchtest, musst Du sie vorher aktiviert haben. Nun kannst Du die benötigten Module wie folgt installieren:
 
-_**TODO: Tatsächlich benötigte Module auflisten.**_
+    `pip install web.py`
+    `pip install mysql-python`
 
 ### web.py patchen (optional)
 web.py hat ein Problem, das sich nur bemerkbar macht, wenn man die Applikation unter FastCGI und mit URL-Rewriting betreibt. Hierbei wird der Pfad von HTTP-Cookies falsch gesetzt, was dazu führt, dass das Session-Management nicht funktioniert.
