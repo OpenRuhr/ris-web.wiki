@@ -34,8 +34,7 @@ Angewandt werden die so importierten Daten bislang in den beiden folgenden API-M
 ### Aktuelle OSM-Daten herunter laden
 
     # Neue Datei herunterladen (falls vorhanden)
-    wget -N http://download.geofabrik.de/osm/europe/germany/nordrhein-westfalen/koeln-regbez.osm.bz2
-        
+    wget -N http://download.geofabrik.de/openstreetmap/europe/germany/nordrhein-westfalen/koeln-regbez.osm.bz2
     bunzip2 --keep koeln-regbez.osm.bz2
 
 ### Daten filtern
