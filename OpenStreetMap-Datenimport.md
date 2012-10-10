@@ -17,9 +17,10 @@ Angewandt werden die so importierten Daten bislang in den beiden folgenden API-M
 * [/api/streets](http://offeneskoeln.de/api/#streets)
 
 ## Voraussetzungen
-* [multipoligon.py](https://github.com/werner2101/python-osm/blob/master/src/osm/multipolygon.py) aus dem [python-osm](https://github.com/werner2101/python-osm/) Paket
-* [osmosis](http://wiki.openstreetmap.org/wiki/Osmosis)
-* [osmfilter](http://wiki.openstreetmap.org/wiki/Osmfilter)
+* [multipoligon.py](https://github.com/werner2101/python-osm/blob/master/src/osm/multipolygon.py) aus dem [python-osm](https://github.com/werner2101/python-osm/) (Python-Modul)
+* [osmosis](http://wiki.openstreetmap.org/wiki/Osmosis) (Java tool)
+* [osmfilter](http://wiki.openstreetmap.org/wiki/Osmfilter) (Java tool)
+* [imposm](http://imposm.org/docs/imposm/latest/) (Python-Modul)
 * [osm-import.py](https://github.com/marians/offeneskoeln/blob/master/scripts/osm-import/osm-import.py) Script
 * Die [geo_* Tabellen](https://github.com/marians/offeneskoeln/blob/master/db/geo.sql) müssen in der Datenbank vorhanden sein.
 
