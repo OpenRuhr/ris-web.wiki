@@ -13,6 +13,14 @@ Dies ist eine Work-in-Progress Dokumentation dazu, wie Du lokal an der Webapplik
 * Java Runtime Environment
 * Festplatten-Platz: Etwa 650 MB für die MySQL-Datenbank und 400 MB für den Solr Index. Solltest Du auch die Dokumente und Thumbnails lokal ablegen wollen, benötigst Du zusätzlich mind. 15 GB für die Dokumente und 18 GB für die Thumbnails (Stand Februar 2012).
 
+Für den Import von OpenStreetMap Daten sowie für das Erzeugen einer Liste aller Straßen im Stadtgebiet (mehr dazu unte [OpenStreetMap-Datenimport]) benötigt man außerdem:
+
+* [multipoligon.py](https://github.com/werner2101/python-osm/blob/master/src/osm/multipolygon.py) aus dem [python-osm](https://github.com/werner2101/python-osm/) (Python-Modul)
+* [osmosis](http://wiki.openstreetmap.org/wiki/Osmosis) (Java tool)
+* [osmfilter](http://wiki.openstreetmap.org/wiki/Osmfilter) (Java tool)
+* [imposm.parser](http://imposm.org/docs/imposm/latest/) (Python-Modul)
+
+
 ### Git Repository clonen
 Du führst in dem Ordner, in dem Du Deinen lokalen Clone ablegen möchtest, dieses Kommando aus:
 
