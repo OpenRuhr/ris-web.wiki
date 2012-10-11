@@ -21,10 +21,12 @@ Für den Import von OpenStreetMap Daten sowie für das Erzeugen einer Liste alle
 * [imposm.parser](http://imposm.org/docs/imposm/latest/) (Python-Modul)
 
 
-### Git Repository clonen
-Du führst in dem Ordner, in dem Du Deinen lokalen Clone ablegen möchtest, dieses Kommando aus:
+### Git Repository forken und clonen
+Zunächst mal erstellst Du Dir, wenn Du noch keinen hast, einen Github Account. Dann loggst Du Dich mit diesem Account ein und forkst dieses Repository (marians/offeneskoeln). Alle Änderungen, die Du beisteuerst, nimmst Du nämlich zuerst an Deinem eigenen Fork vor. Wenn diese Änderungen funktionieren, kannst Du sie als Pull Request an das ursprüngliche Repo (marians/offeneskoeln) senden.
 
-    git clone https://<dein_github_benutzername>@github.com/marians/offeneskoeln.git
+Wenn Du also Dein Fork eingerichtet hast, erstellst Du einen lokalen Clone auf Deinem Entwicklungssystem. Dazu führst in dem Ordner, in dem Du die Daten des Repositories ablegen möchtest, dieses Kommando aus:
+
+    git clone https://<dein_github_benutzername>@github.com/<dein_github_benutzername>/offeneskoeln.git
 
 Ersetze dabei `<dein_github_benutzername>` durch Deinen github.com Benutzernamen.
 
