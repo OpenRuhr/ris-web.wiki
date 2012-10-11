@@ -6,39 +6,26 @@ Die aktuelle Stable-Version zum Zeitpunkt der Erstellung dieser Anleitung (Oktob
 
 Als Basis dient uns eine quasi-nackte Installation, bei der im Installationsvorgang lediglich die Auswahl **Standard-Systemwerkzeuge** aktiviert wurde.
 
+    # Erst mal die Paketbeschreibungen aktualisieren
     sudo apt-get update
-    sudo apt-get install 
+    # Wir brauchen sudo, damit wir nicht als root arbeiten müssen.
+    sudo apt-get install sudo
 
-sudo
-build-essential
-protobuf-compiler
-libprotobuf-dev
-libgeos-c1
-libtokyocabinet-dev
-python2.6-dev
-python2.6-mysqldb
-python2.6-psycopg2
-python2.6-imaging
-python-pip
-mysql-server
-imagemagick
-poppler-utils
-apache2
-osmosis
-git
-tomcat6
-tomcat6-admin
+Nun müssen wir unseren Benutzer als sudoer eintragen. Beispielsweise mit dem Editor nano. Das geht aber nur als root.
+
+    # Einloggen als root
+    su
+    # und dann root-Passwort eingeben...
+    nano /etc/sudoers
+    # Jetzt tragen wir eine Zeile "<benutzername> ALL=(ALL) ALL" ein
+    # und speichern mit Ctrl+O und schließen mit Ctrl+X
+    # Schließlich als root ausloggen mit Ctrl+D
+
+Nun sind wir wieder als normaler Nutzer eingeloggt und installieren weitere Pakete.
+
+    sudo apt-get install build-essential protobuf-compiler libprotobuf-dev libgeos-c1 libtokyocabinet-dev python2.6-dev python2.6-mysqldb python2.6-psycopg2 python2.6-imaging python-pip mysql-server imagemagick poppler-utils apache2 osmosis git tomcat6 tomcat6-admin
+
+Die Abfrage, ob wir wirklich so viele Pakete und noch mehr installieren wollen, bestätigen wir durch Eingabe von "J". Während der Installation werden wir nach dem gewünschten MySQL-root-Passwwort gefragt, dass wir brav zweimal eingeben.
 
 
-Kandidaten: automake
-
-
-Vorgehensweise:
-
-1. sudo und openssh-server installieren
-1. Eigenen Benutzer unter /etc/sudoers anlegen (wenn man nicht als  root arbeiten will)
-2. sudo apt-get update
-3. Pakete installieren
-   Dabei Mysql-root-Passwort eingeben
-
-sudo pip install imposm.parser
+    sudo pip install imposm.parser
