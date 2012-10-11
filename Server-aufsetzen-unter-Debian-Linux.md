@@ -23,7 +23,7 @@ Nun müssen wir unseren Benutzer als sudoer eintragen. Beispielsweise mit dem Ed
 
 Nun sind wir wieder als normaler Nutzer eingeloggt und installieren weitere Pakete.
 
-    sudo apt-get install build-essential protobuf-compiler libprotobuf-dev libgeos-c1 libtokyocabinet-dev python2.6-dev python2.6-mysqldb python2.6-psycopg2 python2.6-imaging python-pip mysql-server imagemagick poppler-utils apache2 osmosis git tomcat6 tomcat6-admin
+    sudo apt-get install build-essential protobuf-compiler libprotobuf-dev libgeos-c1 libtokyocabinet-dev python2.6-dev python2.6-mysqldb python2.6-psycopg2 python2.6-imaging python-pip mysql-server imagemagick poppler-utils apache2 osmosis git tomcat6 tomcat6-admin libapache2-mod-fcgid
 
 Die Abfrage, ob wir wirklich so viele Pakete und noch mehr installieren wollen, bestätigen wir durch Eingabe von "J". Während der Installation werden wir nach dem gewünschten MySQL-root-Passwwort gefragt, dass wir brav zweimal eingeben.
 
@@ -31,6 +31,8 @@ Weitere Python-Module installieren wir so:
 
     sudo pip install imposm.parser
     sudo pip install solrpy
+    sudo pip install web.py
+    sudo pip install flup
 
 Wir laden nun den Inhalt der beiden Repositories (nur lesen).
 
@@ -107,7 +109,7 @@ Als nächstes passen wir die Konfiguration unserer lokalen Python-Scripte an.
     # SOLR_URL = 'http://127.0.0.1:8080/solr'
     # TIMEOUT_CMD = OK_HOME + '/timeout.pl'
 
-Nun füttern wir Solr mit Inhalten für die Suche. Eine Warnung vorweg: Das dauert einige Zeit, aber wir können uns währenddessen weiter beschäftigen.
+Nun füttern wir Solr mit Inhalten für die Suche. Eine Warnung vorweg: Das dauert einige Zeit (etwa zwei Stunden, je nach System), aber wir können uns währenddessen weiter beschäftigen.
 
     python offeneskoeln/scripts/solr_import.py
 
@@ -123,13 +125,77 @@ Auf einer anderen Konsole können wir schon mal den Apache Webserver vorbereiten
     sudo mkdir static
     sudo mkdir static/thumbs
     sudo mkdir daten
-    sudo cp /home/offeneskoeln/offeneskoeln/webapp/config_dist.py config.py
     sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/static/css static/
     sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/static/img static/
     sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/static/js static/
     sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/templates .
-    sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/date_range.py .
-    sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/date_range.py .
-    sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/dispatch.py .
-    sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/robots.txt .
+    sudo cp /home/offeneskoeln/offeneskoeln/webapp/config_dist.py config.py
+    sudo cp /home/offeneskoeln/offeneskoeln/webapp/date_range.py .
+    sudo cp /home/offeneskoeln/offeneskoeln/webapp/dispatch.py .
+    sudo cp /home/offeneskoeln/offeneskoeln/webapp/robots.txt .
+    sudo chown -R offeneskoeln:www-data *
 
+Auch hier passen wir die config.py an die lokalen Gegebenheiten an.
+
+    sudo nano config.py
+    # BASE_URL = 'http://localhost/'
+    # BASE_PATH = '/home/offeneskoeln/offeneskoeln/webapp'
+    # SOLR_URL = 'http://localhost:8080/solr'
+    # Für eine Placefinder App ID gehe zu http://developer.yahoo.com/geo/placefinder/
+    # PLACEFINDER_APP_ID = 'xxxxxxxx'
+    # SESSION_SECRET_KEY = 'xxxxxxxx'
+
+Kümmern wir uns nun um den Apache Webserver. Da muss erst mal das Rewrite-Modul aktiviert werden.
+
+    a2enmod rewrite
+
+Apache muss lernen, unsere Python-Webapp auszuführen. Dazu konfigurieren wir das mod_fcgid Modul.
+
+    sudo nano /etc/apache2/mods-available/fcgid.conf
+    # Wir fügen diese beiden Zeilen hinzu:
+    # SocketPath /tmp/fcgidsock
+    # SharememPath /tmp/fcgid_shm
+
+Danach bearbeiten wir die weitere Konfiguration des Servers, hier im default virtual host.
+
+    sudo nano /etc/apache2/sites-enabled/000-default
+
+Wir fügen darin folgende Einträge hinzu:
+
+    <Directory /var/www/attachments>
+    RewriteEngine Off
+    </Directory>
+    <Directory /var/www>
+    Options FollowSymLinks +ExecCGI
+    <IfModule mod_fcgid.c>
+    AddHandler fcgid-script .py
+    </IfModule>
+    AllowOverride None
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(.*)$ dispatch.py/$1 [PT,QSA]
+    <IfModule mod_deflate.c>
+        AddOutputFilterByType DEFLATE text/html text/plain text/xml application/json text/css text/javascript application/javascript
+    </IfModule>
+    </Directory>
+    <Location /static>
+        <IfModule mod_expires.c>
+            ExpiresActive On
+            ExpiresDefault "access plus 7 days"
+        </IfModule>
+    </Location>
+    <Location /attachments>
+        <IfModule mod_expires.c>
+            ExpiresActive On
+            ExpiresDefault "access plus 7 days"
+        </IfModule>
+    </Location>
+
+Danach muss Apache neu gestartet werden.
+
+    sudo /etc/init.d/apache2 restart
+
+Was noch fehlt:
+
+- Attachments
+- Thumbnails
