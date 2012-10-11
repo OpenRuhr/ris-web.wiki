@@ -27,5 +27,11 @@ Nun sind wir wieder als normaler Nutzer eingeloggt und installieren weitere Pake
 
 Die Abfrage, ob wir wirklich so viele Pakete und noch mehr installieren wollen, bestätigen wir durch Eingabe von "J". Während der Installation werden wir nach dem gewünschten MySQL-root-Passwwort gefragt, dass wir brav zweimal eingeben.
 
+Ein weiteres Python-Modul installieren wir so:
 
     sudo pip install imposm.parser
+
+Nun legen wir die Datenbanken und den DB-Nutzer an.
+
+    mysql -u root -p << scripts/create_db_and_user.sql
+
