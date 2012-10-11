@@ -27,9 +27,10 @@ Nun sind wir wieder als normaler Nutzer eingeloggt und installieren weitere Pake
 
 Die Abfrage, ob wir wirklich so viele Pakete und noch mehr installieren wollen, bestätigen wir durch Eingabe von "J". Während der Installation werden wir nach dem gewünschten MySQL-root-Passwwort gefragt, dass wir brav zweimal eingeben.
 
-Ein weiteres Python-Modul installieren wir so:
+Weitere Python-Module installieren wir so:
 
     sudo pip install imposm.parser
+    sudo pip install solrpy
 
 Wir laden nun den Inhalt der beiden Repositories (nur lesen).
 
@@ -92,4 +93,43 @@ Die Datei solrconfig.xml passen wir an.
     # Wir ändern:
     #    <dataDir>${solr.data.dir:/var/offeneskoeln-solr3.4.0-data}</dataDir>
     # dann wieder Speichern mit Ctrl+O und Beenden mit Ctrl+X
+
+Dann starten wir ein weiteres Mal Tomcat neu.
+
+    sudo /etc/init.d/tomcat6 restart
+
+Als nächstes passen wir die Konfiguration unserer lokalen Python-Scripte an.
+
+    cp offeneskoeln/scripts/config_dist.py offeneskoeln/scripts/config.py
+    nano offeneskoeln/scripts/config.py
+    # Vermutlich wirst Du mindestens diese beiden Einträge anpassen müssen:
+    # OK_HOME = '/home/offeneskoeln/offeneskoeln'
+    # SOLR_URL = 'http://127.0.0.1:8080/solr'
+    # TIMEOUT_CMD = OK_HOME + '/timeout.pl'
+
+Nun füttern wir Solr mit Inhalten für die Suche. Eine Warnung vorweg: Das dauert einige Zeit, aber wir können uns währenddessen weiter beschäftigen.
+
+    python offeneskoeln/scripts/solr_import.py
+
+Auf einer anderen Konsole können wir schon mal den Apache Webserver vorbereiten.
+
+    # !!! Achtung! Wir räumen unwiderruflich alles aus dem Web-root, was da ist. !!!
+    # Falls Du da was wertvolles liegen hast, mach Dir lieber ein Unterverzeichnis
+    # für einen virtuellen Host!
+    cd /var/www
+    sudo rm -r *
+    # Jetzt legen wir einige Verzeichnisse uns symbolische Links an
+    sudo mkdir attachments
+    sudo mkdir static
+    sudo mkdir static/thumbs
+    sudo mkdir daten
+    sudo cp /home/offeneskoeln/offeneskoeln/webapp/config_dist.py config.py
+    sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/static/css static/
+    sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/static/img static/
+    sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/static/js static/
+    sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/templates .
+    sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/date_range.py .
+    sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/date_range.py .
+    sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/dispatch.py .
+    sudo ln -s /home/offeneskoeln/offeneskoeln/webapp/robots.txt .
 
