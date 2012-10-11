@@ -31,7 +31,21 @@ Ein weiteres Python-Modul installieren wir so:
 
     sudo pip install imposm.parser
 
-Nun legen wir die Datenbanken und den DB-Nutzer an.
+Wir laden nun den Inhalt der beiden Repositories (nur lesen).
 
-    mysql -u root -p << scripts/create_db_and_user.sql
+    git clone git://github.com/marians/offeneskoeln.git
+    git clone git://github.com/marians/cologne-ris-scraper.git
+
+Nun legen wir die Datenbank und den DB-Nutzer an und erzeugen die Tabellen.
+
+    mysql -u root -p < offeneskoeln/scripts/create_db_and_user.sql
+    mysql -u offeneskoeln offeneskoeln < cologne-ris-scraper/setup_mysql.sql
+    mysql -u offeneskoeln offeneskoeln < offeneskoeln/db/webapp.sql
+    mysql -u offeneskoeln offeneskoeln < offeneskoeln/db/geo.sql
+
+Jetzt importieren wir Inhalte in die Datenbank. Dazu laden wir einen aktuellen Datenbank-Dump herunter. Bitte achte darauf, die URL so anzupassen, dass sie tatsächlich zu einem existierenden und aktuellen Dump passt. Eine Liste der verfügbaren Dumps findest Du unter http://offeneskoeln.de/daten/
+
+    wget http://offeneskoeln.de/daten/offeneskoeln_csv_2012-10-11.tar.gz
+    tar xvzf offeneskoeln_csv_2012-10-11.tar.gz
+    rm offeneskoeln_csv_2012-10-11.tar.gz
 
