@@ -47,5 +47,49 @@ Jetzt importieren wir Inhalte in die Datenbank. Dazu laden wir einen aktuellen D
 
     wget http://offeneskoeln.de/daten/offeneskoeln_csv_2012-10-11.tar.gz
     tar xvzf offeneskoeln_csv_2012-10-11.tar.gz
+    cd offeneskoeln_csv_2012-10-11/
+    mysql -u offeneskoeln offeneskoeln < ../offeneskoeln/db/import_csv_dump.sql
+    cd ..
+    rm -r offeneskoeln_csv_2012-10-11
     rm offeneskoeln_csv_2012-10-11.tar.gz
+
+Es ist an der Zeit, Apache Solr zu installieren.
+
+    wget http://apache.mirror.clusters.cc/lucene/solr/3.4.0/apache-solr-3.4.0.tgz
+    tar xvzf apache-solr-3.4.0.tgz
+    rm apache-solr-3.4.0.tgz
+    sudo cp -v apache-solr-3.4.0/dist/apache-solr-3.4.0.war /var/lib/tomcat6/webapps/solr.war
+    sudo cp -vrf apache-solr-3.4.0/example/solr /var/lib/tomcat6/
+    sudo cp -vr apache-solr-3.4.0/contrib /var/lib/tomcat6/solr
+    sudo mkdir /var/lib/tomcat6/solr/lib
+    sudo cp -v apache-solr-3.4.0/dist/*.jar /var/lib/tomcat6/solr/lib/
+    sudo chown tomcat6:tomcat6 /var/lib/tomcat6/webapps/solr.war
+    sudo chown -R tomcat6:tomcat6 /var/lib/tomcat6/solr
+    sudo /etc/init.d/tomcat6 restart
+
+Um zu testen, ob Tomcat mit Solr richtig läuft, kannst Du in einem Browser auf die entsprechende URL mit Port 8080 zugreifen. Für die IP-Adresse 192.168.0.108 würde die URL http://192.168.0.108:8080/solr/ lauten.
+
+Nun ersetzen wir die Solr-Konfiguration mit unseren angepassten Dateien. Vorher machen wir Backups der Originale.
+
+    sudo mv /var/lib/tomcat6/solr/conf/solrconfig.xml /var/lib/tomcat6/solr/conf/solrconfig.xml.orig
+    sudo mv /var/lib/tomcat6/solr/conf/schema.xml /var/lib/tomcat6/solr/conf/schema.xml.orig
+    sudo mv /var/lib/tomcat6/solr/conf/synonyms.txt /var/lib/tomcat6/solr/conf/synonyms.txt.orig
+    sudo cp offeneskoeln/solr-conf/schema.xml /var/lib/tomcat6/solr/conf/
+    sudo cp offeneskoeln/solr-conf/solrconfig_dist.xml /var/lib/tomcat6/solr/conf/solrconfig.xml
+    sudo cp offeneskoeln/solr-conf/stopwords_de.txt /var/lib/tomcat6/solr/conf/
+    sudo cp offeneskoeln/solr-conf/stopwords_terms.txt /var/lib/tomcat6/solr/conf/
+    sudo cp offeneskoeln/solr-conf/synonyms_terms.txt /var/lib/tomcat6/solr/conf/
+    sudo cp offeneskoeln/solr-conf/synonyms.txt /var/lib/tomcat6/solr/conf/
+
+Wir benötigen ein Verzeichnis, in dem der Solr-Index abgelegt wird.
+
+    sudo mkdir /var/offeneskoeln-solr3.4.0-data
+    sudo chown tomcat6:tomcat6 /var/offeneskoeln-solr3.4.0-data
+
+Die Datei solrconfig.xml passen wir an.
+
+    sudo nano /var/lib/tomcat6/solr/conf/solrconfig.xml
+    # Wir ändern:
+    #    <dataDir>${solr.data.dir:/var/offeneskoeln-solr3.4.0-data}</dataDir>
+    # dann wieder Speichern mit Ctrl+O und Beenden mit Ctrl+X
 
