@@ -195,7 +195,15 @@ Danach muss Apache neu gestartet werden.
 
     sudo /etc/init.d/apache2 restart
 
+Attachments herunter laden (Achtung: Bis zu 14 GB Datentransfer):
+
+    cd /var/www/attachments
+    wget -r -np -N -nH -nv -I /attachments --cut-dirs=1 http://offeneskoeln.de/attachments/
+
 Was noch fehlt:
 
-- Attachments
 - Thumbnails
+
+Was noch nicht stimmt:
+
+- Zeichensatz des MySQL-Imports scheint nicht zu passen.
