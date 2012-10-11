@@ -23,7 +23,7 @@ Nun müssen wir unseren Benutzer als sudoer eintragen. Beispielsweise mit dem Ed
 
 Nun sind wir wieder als normaler Nutzer eingeloggt und installieren weitere Pakete.
 
-    sudo apt-get install build-essential protobuf-compiler libprotobuf-dev libgeos-c1 libtokyocabinet-dev python2.6-dev python2.6-mysqldb python2.6-psycopg2 python2.6-imaging python-pip mysql-server imagemagick poppler-utils apache2 osmosis git tomcat6 tomcat6-admin libapache2-mod-fcgid
+    sudo apt-get install build-essential protobuf-compiler libprotobuf-dev libgeos-c1 libtokyocabinet-dev python2.6-dev python2.6-mysqldb python2.6-psycopg2 python2.6-imaging python-pip python-numpy python-matplotlib mysql-server imagemagick poppler-utils apache2 osmosis git tomcat6 tomcat6-admin libapache2-mod-fcgid unzip
 
 Die Abfrage, ob wir wirklich so viele Pakete und noch mehr installieren wollen, bestätigen wir durch Eingabe von "J". Während der Installation werden wir nach dem gewünschten MySQL-root-Passwwort gefragt, dass wir brav zweimal eingeben.
 
@@ -113,6 +113,10 @@ Nun füttern wir Solr mit Inhalten für die Suche. Eine Warnung vorweg: Das daue
 
     python offeneskoeln/scripts/solr_import.py
 
+Wer nicht über 23.000 Dokumente importieren will, sondern nur einige zum Testen, kann übrigens mit em Kommandozeilen-Parameter -s angeben, dass z.B. nur jedes zehnte Dokument importiert werden soll. Hier ist jede Zahl gültig, die größer als null ist.
+
+    python offeneskoeln/scripts/solr_import.py -s 10
+
 Auf einer anderen Konsole können wir schon mal den Apache Webserver vorbereiten.
 
     # !!! Achtung! Wir räumen unwiderruflich alles aus dem Web-root, was da ist. !!!
@@ -200,10 +204,40 @@ Attachments herunter laden (Achtung: Bis zu 14 GB Datentransfer):
     cd /var/www/attachments
     wget -r -np -N -nH -nv -I /attachments --cut-dirs=1 http://offeneskoeln.de/attachments/
 
-Was noch fehlt:
+Jetzt, da wir Attachments haben, können wir die Vorschaubilder (Thumbnails) dafür erzeugen. Dafür brauchen wir noch ein bisschen Software.
 
-- Thumbnails
+    cd /home/offeneskoeln/offeneskoeln
+    wget https://raw.github.com/pshved/timeout/master/timeout
+    mv timeout timeout.pl
+    chmod u+x timeout.pl
+    
+Es lohnt sich, jetzt noch mal zu schauen, ob wir diesen Pfad auch richtig in scripts/config.py (TIMEOUT_CMD) eingetragen haben. Dann können wir die Thumbnail-Erzeugung starten
+
+    python scripts/generate_thumbs.py
+
+Wenn auch das soweit tut, können wir als nächstes testen, ob der OpenStreetMap-Datenimport funktioniert.
+
+    cd /home/offeneskoeln
+    git clone git://github.com/marians/python-osm.git
+    cd python-osm
+    python setup.py build
+    sudo python setup.py install
+    cd ../offeneskoeln/scripts/osm-import/
+    python ../../../python-osm/src/osm/multipolygon.py -r 62578 -m koeln.poly
+    wget -N http://download.geofabrik.de/openstreetmap/europe/germany/nordrhein-westfalen/koeln-regbez.osm.bz2
+    bunzip2 koeln-regbez.osm.bz2
+    osmosis --read-xml file="koeln-regbez.osm" --bounding-polygon file="koeln.poly"  --write-xml file="koeln.osm"
+    # Die folgende Zeile dient zum Download und kompilieren von osmfilter
+    wget -O - http://m.m.i24.cc/osmfilter.c |cc -x c - -O3 -o osmfilter
+    ./osmfilter koeln.osm \
+        --keep="highway=primary =secondary =tertiary =residential =unclassified =road =living-street =pedestrian" \
+        --drop-author --drop-version > koeln-streets.osm
+    ln -s ../config.py .
+    python osm-import.py koeln-streets.osm
+    rm koeln-regbez.osm
+    rm koeln.osm
+    rm koeln-streets.osm
 
 Was noch nicht stimmt:
 
-- Zeichensatz des MySQL-Imports scheint nicht zu passen.
+- Zeichensatz der Datenbank-Inhalte in solr_import.py stimmt offenbar noch nicht.
