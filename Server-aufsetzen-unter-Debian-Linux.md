@@ -242,6 +242,4 @@ Wenn auch das soweit tut, können wir als nächstes testen, ob der **OpenStreetM
 
 Und das war's!
 
-Was noch nicht stimmt:
-
-- Zeichensatz der Datenbank-Inhalte in solr_import.py stimmt offenbar noch nicht.
+Notiz: Jetzt könnte man noch die bislang noch nicht getesteten Scripte testen.
