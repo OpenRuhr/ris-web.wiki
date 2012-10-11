@@ -6,8 +6,8 @@ Die aktuelle Stable-Version zum Zeitpunkt der Erstellung dieser Anleitung (Oktob
 
 Als Basis dient uns eine quasi-nackte Installation, bei der im Installationsvorgang lediglich die Auswahl **Standard-Systemwerkzeuge** aktiviert wurde.
 
-sudo apt-get update
-sudo apt-get install 
+    sudo apt-get update
+    sudo apt-get install 
 
 sudo
 build-essential
