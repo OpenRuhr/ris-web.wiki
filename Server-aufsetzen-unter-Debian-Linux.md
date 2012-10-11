@@ -51,7 +51,7 @@ Jetzt importieren wir Inhalte in die Datenbank. Dazu laden wir einen aktuellen D
     wget http://offeneskoeln.de/daten/offeneskoeln_csv_2012-10-11.tar.gz
     tar xvzf offeneskoeln_csv_2012-10-11.tar.gz
     cd offeneskoeln_csv_2012-10-11/
-    mysql -u offeneskoeln offeneskoeln < ../offeneskoeln/db/import_csv_dump.sql
+    mysql -u offeneskoeln --default-character-set=utf8 offeneskoeln < ../offeneskoeln/db/import_csv_dump.sql
     cd ..
     rm -r offeneskoeln_csv_2012-10-11
     rm offeneskoeln_csv_2012-10-11.tar.gz
