@@ -153,7 +153,7 @@ Auch hier passen wir die **config.py** an die lokalen Gegebenheiten an.
 
 Da muss noch das **Rewrite-Modul** aktiviert werden.
 
-    a2enmod rewrite
+    sudo a2enmod rewrite
 
 Apache muss lernen, unsere Python-Webapp auszuführen. Dazu konfigurieren wir das **mod_fcgid** Modul.
 
