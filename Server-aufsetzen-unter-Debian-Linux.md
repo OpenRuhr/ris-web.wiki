@@ -39,6 +39,8 @@ Wir laden nun den Inhalt der beiden **Repositories** (nur lesen).
     git clone git://github.com/marians/offeneskoeln.git
     git clone git://github.com/marians/cologne-ris-scraper.git
 
+**Hinweis:** Wenn Du das System als **Entwicklungsumgebung** aufsetzt, solltest Du nicht die obigen beiden git-Kommandos verwenden. Clone stattdessen Deine eigenen Forks der beiden Repositories. (Ausführlicher: Erstelle Dir zunächst Forks der beiden Repositories auf github. Clone diese dann mit Lese- und Schreibrecht.)
+
 Nun legen wir die **Datenbank** und den DB-Nutzer an und erzeugen die Tabellen.
 
     mysql -u root -p < offeneskoeln/scripts/create_db_and_user.sql
