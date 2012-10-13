@@ -1,6 +1,6 @@
-**Diese Seite befindet sich in Arbeit**
-
 Hier wird beschrieben, wie eine lauffähige Server-Umgebung für Offenes Köln mit allen benötigten Software-Paketen unter Debian Linux aufgesetzt wird.
+
+**Du kannst diese Anleitung in einem Video nachvollziehen. <http://vimeo.com/51297701>**
 
 Die aktuelle Stable-Version zum Zeitpunkt der Erstellung dieser Anleitung (Oktober 2012) ist "Squeeze"  (6.0.6). Auf dieser Version baut auch die Anleitung auf.
 
