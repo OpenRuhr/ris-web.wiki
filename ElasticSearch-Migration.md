@@ -7,7 +7,7 @@ Hier werden Spezifikationen zur geplanten Migration von Solr und MySQL zu Elasti
 Hier werden die Inhalte der MySQL-Tabellen `sessions`, `agendaitems`, `sessions2attachments`, `agendaitems2attachments`, `agendaitems2requests`, `agendaitems2submissions`, `attendance` abgelegt.
 
     {
-        'reference': 'BV7/0025/2012',
+        'identifier': 'BV7/0025/2012',
         'numeric_id': 9073,
         'date': '2012-02-28',
         'time_start': '17:00:00',
@@ -16,12 +16,12 @@ Hier werden die Inhalte der MySQL-Tabellen `sessions`, `agendaitems`, `sessions2
         'title': 'Sitzung 28. Februar 2012, Bezirksvertretung 7 (Porz)',
         'description': 'Sitzung der Bezirksvertretung Porz',
         'committee': {
-            'id': 26,
+            'numeric_id': 26,
             'title': 'Bezirksvertretung 7 (Porz)',
         },
         'attendants': [
             {
-                'id': 168,
+                'numeric_id': 168,
                 'name': 'Christian Joisten',
                 'function': 'Fraktionsvorsitzender in der Bezirksvertretung',
                 'organisation': 'SPD'
@@ -29,7 +29,7 @@ Hier werden die Inhalte der MySQL-Tabellen `sessions`, `agendaitems`, `sessions2
         ],
         'agendaitems': [
             {
-                'id': 121039,
+                'numeric_id': 121039,
                 'public': true,
                 'identifier': '6.1.10',
                 'title': 'Antrag der SPD-Fraktion: Sachstandsbericht Ausbau Frankfurter Straße',
@@ -45,7 +45,7 @@ Hier werden die Inhalte der MySQL-Tabellen `sessions`, `agendaitems`, `sessions2
         ],
         'attachments': [
             {
-                'id': 349093,
+                'numeric_id': 349093,
                 'role': 'Einladung Bezirksbürgermeister [PDF, 53 KB]',
                 'mimetype': 'application/pdf',
                 'filename': 'Bezirksvertretung_7_(Porz)_28_Februar_2012_Einladung_Bezirksbuergermeister.pdf',
@@ -69,9 +69,20 @@ Hier werden die Inhalte der MySQL-Tabellen `sessions`, `agendaitems`, `sessions2
 
 Inhalte der Tabelle `people`.
 
+    {
+        'numeric_id': 112,
+        'name': 'Katrin Barion',
+        'organization': 'GRÜNE'
+    }
+
 ## Gremium (`committee`)
 
 Inhalte der Tabelle `committees`.
+
+    {
+        'numeric_id': 14,
+        'title': 'Sportausschuss'
+    }
 
 ## Dokumente (`document`)
 
