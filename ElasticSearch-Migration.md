@@ -33,7 +33,34 @@ Hier werden die Inhalte der MySQL-Tabellen `sessions`, `agendaitems`, `sessions2
                 'public': true,
                 'identifier': '6.1.10',
                 'title': 'Antrag der SPD-Fraktion: Sachstandsbericht Ausbau Frankfurter Straße',
-                'result': 'BESCHLOSSEN_UNVERAENDERT'
+                'result': 'BESCHLOSSEN_UNVERAENDERT',
+                'documents': ['AN/0019/2012'],
+                'attachments': [
+                    {
+                        'id': 350893,
+                        'role': 'Abstimmung [PDF, 8 KB]'
+                    }
+                ]
+            }
+        ],
+        'attachments': [
+            {
+                'id': 349093,
+                'role': 'Einladung Bezirksbürgermeister [PDF, 53 KB]',
+                'mimetype': 'application/pdf',
+                'filename': 'Bezirksvertretung_7_(Porz)_28_Februar_2012_Einladung_Bezirksbuergermeister.pdf',
+                'size': 54619,
+                'sha1_checksum': '4f8d0d5819aa02b78b7813b0ef2890c4d9759aa8',
+                'content': 'Der Bezirksbürgermeister [...]',
+                'last_modified': '2012-03-19 14:47:25',
+                'thumbnails': [
+                    {
+                        'page': '0',
+                        'width': '150',
+                        'height': '106',
+                        'filename': '349093-150-0.jpg'
+                    }
+                ]
             }
         ]
     }
