@@ -22,7 +22,13 @@ Ein Gremium ist beispielsweise der Stadtrat, eine Bezirksvertretung oder ein Aus
 
 ### Person
 
-Eine Person ist eine natürliche Person. Personen sind Mitglieder in Gremien.
+Eine Person ist eine natürliche Person. Personen sind Mitglieder in Gremien. Eine Person kann auch einer Partei/Fraktion/Organisation zugeordnet sein, aber nicht zwingend.
+
+Namen und Titel, Gremien-Mitgliedschaften und Zugehörigkeit zu Partei/Fraktion/Organisation sind mit Effektivitätszeiträumen versehen.
+
+### Partei/Fraktion/Organisation
+
+Eine Organisaton, die im Parlement oder in Ausschüssen vertreten ist.
 
 ### Sitzung
 
