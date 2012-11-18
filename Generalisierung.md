@@ -42,11 +42,15 @@ Bei Vorlagen handelt es sich um Dokumente wie Mitteilungen, Anträge, Anfragen o
 
 Eine Vorlage kann einem oder mehreren Tagesordnungspunkten zugeordnet sein.
 
+Der eigentliche Inhalte einer Vorlage wird durch einen oder mehrere Datei-Anhänge dargestellt.
+
 ### Datei-Anhang
 
 Hierbei handelt es sich um Dokumenten-Dateien wie z.B. PDFs oder Word sowie dazu gehörigen Metadaten. Sie enthalten den eigentlichen Vorlagentext bzw. Abbildungen. Jeder Datei-Anhang gehört zu einer Vorlage.
 
 Datei-Anhänge können entweder den Status eines Originals (oder "Masters") haben oder als Derivat gelten. Derivate beinhalten die Information, von welchem Original sie abstammen. Als Eigenschaft des Originals kann zusätzlich eine Kopie des Volltextes des Dokuments bzw. der strukturierten Daten (bspw. im Fall einer Tabelle) hinterlegt werden.
+
+Datei-Anhänge können wahlweise zu einer Vorlage oder zu einer Sitzung gehören. Zu einer Sitzung zugeordnet können sie zur Speicherung der Einladung, des Protokolls oder Wortprotokolls verwendet werden.
 
 ## Notizen
 
