@@ -38,6 +38,16 @@ Ein Tagesordnungspunkt hat eine Nummer (z.B. 3.1.2) sowie ein Thema. Einem Tages
 
 ### Vorlage
 
+Bei Vorlagen handelt es sich um Dokumente wie Mitteilungen, Anträge, Anfragen oder Beschlussvorlagen. Jede Vorlage hat eine eindeutige Kennung, ein Veröffentlichungsdatum sowie Informationen über den Autor/Urheber. Zu einer Vorlage gehört ein oder mehrere Datei-Anhänge.
+
+Eine Vorlage kann einem oder mehreren Tagesordnungspunkten zugeordnet sein.
+
+### Datei-Anhang
+
+Hierbei handelt es sich um Dokumenten-Dateien wie z.B. PDFs oder Word sowie dazu gehörigen Metadaten. Sie enthalten den eigentlichen Vorlagentext bzw. Abbildungen. Jeder Datei-Anhang gehört zu einer Vorlage.
+
+Datei-Anhänge können entweder den Status eines Originals (oder "Masters") haben oder als Derivat gelten. Derivate beinhalten die Information, von welchem Original sie abstammen. Als Eigenschaft des Originals kann zusätzlich eine Kopie des Volltextes des Dokuments bzw. der strukturierten Daten (bspw. im Fall einer Tabelle) hinterlegt werden.
+
 ## Notizen
 
 * Namensgebung: Es braucht einen guten Namen sowohl für das Projekt an sich als auch für die Software-Komponenten und evtl. für das Datenformat bzw. das einheitliche Protokoll.
