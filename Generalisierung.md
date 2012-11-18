@@ -28,6 +28,10 @@ Eine Person ist eine natürliche Person. Personen sind Mitglieder in Gremien.
 
 Eine Sitzung ist ein Termin, zu dem sich die Mitglieder eines Gremiums versammeln.
 
+### Sitzungsteilnahme
+
+Die Information, dass eine Person an einer Sitzung teilgenommen hat.
+
 ### Tagesordnung
 
 Eine Tagesordnung gehört zu jeder Sitzung. Sie besteht aus einzelnen Tagesordnungspunkten, die öffentlich oder nicht-öffenltich sein können.
@@ -52,7 +56,7 @@ Datei-Anhänge können entweder den Status eines Originals (oder "Masters") habe
 
 Datei-Anhänge können wahlweise zu einer Vorlage oder zu einer Sitzung gehören. Zu einer Sitzung zugeordnet können sie zur Speicherung der Einladung, des Protokolls oder Wortprotokolls verwendet werden.
 
-## Ort
+### Ort
 
 Jede Vorlage kann beliebig vielen Orten zugeordnet werden. Jede einzelne Ortsangabe kann auf eine von vielen verschiedene Arten spezifiziert werden:
 
