@@ -52,6 +52,17 @@ Datei-Anhänge können entweder den Status eines Originals (oder "Masters") habe
 
 Datei-Anhänge können wahlweise zu einer Vorlage oder zu einer Sitzung gehören. Zu einer Sitzung zugeordnet können sie zur Speicherung der Einladung, des Protokolls oder Wortprotokolls verwendet werden.
 
+## Ort
+
+Jede Vorlage kann beliebig vielen Orten zugeordnet werden. Jede einzelne Ortsangabe kann auf eine von vielen verschiedene Arten spezifiziert werden:
+
+- als benannter Ort, z.B. "Aachener Weiher" oder "Domplatte"
+- als textliche Adressangabe mit einigen Unschärfen, z.b. "Hahnenstraße 13, 50931 Köln"
+- als geografische Position (Koordinatenpaar)
+- als geografische Position mit Radius
+- als Polygon aus geografischen Punkten
+- Als geografische Linie (Verbindung mehrerer Positionen)
+
 ## Notizen
 
 * Namensgebung: Es braucht einen guten Namen sowohl für das Projekt an sich als auch für die Software-Komponenten und evtl. für das Datenformat bzw. das einheitliche Protokoll.
