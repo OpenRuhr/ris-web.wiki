@@ -1,4 +1,4 @@
-Hier werden Spezifikationen zur geplanten Migration von Solr und MySQL zu ElasticSearch gesammelt.
+Zum Liebäugeln mit einer Migrations der Datenbank zu einer NoSQL-Variante wie MongoDB oder ElasticSearch hier ein paar konzeptionelle Überlegungen.
 
 # Schema
 
