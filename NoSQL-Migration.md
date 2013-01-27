@@ -1,6 +1,12 @@
-Zum Liebäugeln mit einer Migrations der Datenbank zu einer NoSQL-Variante wie MongoDB oder ElasticSearch hier ein paar konzeptionelle Überlegungen.
+Zum Liebäugeln mit einer Migrations der Datenbank zu einer NoSQL-Variante wie MongoDB oder ElasticSearch hier ein paar konzeptionelle Überlegungen. MondoDB ist der bevorzugte Speicher, ElasticSearch die bevorzugte Suchmaschine (solange MongoDB dies noch nicht beherrscht).
 
 # Schema
+
+## Vorlage/Drucksache (`submission`)
+
+Dieser Objekttyp bzw. diese Collection sammeln die Inhalte der bisherigen Tabellen `submissions` sowie `requests` und der dazugehörigen `attachments`, `attachment_exclusions`, `attachment_thumbnails`, `requests2attachments` und `submissions2attachments`.
+
+
 
 ## Sitzung (`session`)
 
@@ -9,9 +15,10 @@ Hier werden die Inhalte der MySQL-Tabellen `sessions`, `agendaitems`, `sessions2
     {
         'identifier': 'BV7/0025/2012',
         'numeric_id': 9073,
-        'date': '2012-02-28',
-        'time_start': '17:00:00',
-        'time_end': '20:50:00',
+        'date': {
+            'start': '2012-02-28T17:00:00Z',
+            'end': '2012-02-28T20:50:00Z'
+        },
         'address': 'Bezirksrathaus Porz, Matthias-Chlasta Saal (Raum 311), Friedrich-Ebert-Ufer 64 - 70, 51143 Köln',
         'title': 'Sitzung 28. Februar 2012, Bezirksvertretung 7 (Porz)',
         'description': 'Sitzung der Bezirksvertretung Porz',
@@ -84,6 +91,3 @@ Inhalte der Tabelle `committees`.
         'title': 'Sportausschuss'
     }
 
-## Dokumente (`document`)
-
-Daten der Tabellen `attachments`, `attachment_exclusions`, `attachment_thumbnails`, `requests`, `requests2attachments`, `submissions`, `submissions2attachments`
