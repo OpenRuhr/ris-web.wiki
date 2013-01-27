@@ -6,7 +6,39 @@ Zum Liebäugeln mit einer Migrations der Datenbank zu einer NoSQL-Variante wie M
 
 Dieser Objekttyp bzw. diese Collection sammeln die Inhalte der bisherigen Tabellen `submissions` sowie `requests` und der dazugehörigen `attachments`, `attachment_exclusions`, `attachment_thumbnails`, `requests2attachments` und `submissions2attachments`.
 
-
+    {
+        numeric_id: 20488,
+        identifier: "5148/2009",
+        date: "2009-12-07",
+        submission_type: "Beschlussvorlage Rat / Hauptausschuss",
+        subject: "Bestellung einer Schriftführerin und ihrer Stellvertreterin",
+        attachments: [
+            {
+                numeric_id: 209443,
+                role: "Beschlussvorlage Rat",
+                mimetype: "application/pdf",
+                filename: "5148_2009_Beschlussvorlage_Rat.pdf",
+                size: 31589,
+                sha1_checksum: "e7d06fab2587e83a62a85d7913e577739ca06674",
+                content: "Vorlage-Nr. 5148/2009 Der Oberbürgermeister [...]",
+                last_modified: "2009-12-09T13:21:56Z",
+                thumbnails: [
+                    {
+                        filename: "209443-150-0.jpg",
+                        page: 0,
+                        width: 106,
+                        height: 150
+                    },
+                    {
+                        filename: "209443-150-1.jpg",
+                        page: 1,
+                        width: 106,
+                        height: 150
+                    },
+                ]
+            }
+        ]
+    }
 
 ## Sitzung (`session`)
 
@@ -90,4 +122,3 @@ Inhalte der Tabelle `committees`.
         'numeric_id': 14,
         'title': 'Sportausschuss'
     }
-
