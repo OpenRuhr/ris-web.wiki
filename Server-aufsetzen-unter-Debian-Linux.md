@@ -222,12 +222,9 @@ Es lohnt sich, jetzt noch mal zu schauen, ob wir den Pfad zu timeout.pl auch ric
 Wenn auch das soweit tut, können wir als nächstes testen, ob der **OpenStreetMap-Datenimport** funktioniert.
 
     cd /home/offeneskoeln
-    git clone git://github.com/marians/python-osm.git
-    cd python-osm
-    python setup.py build
-    sudo python setup.py install
+    pip install git+git://github.com/werner2101/python-osm.git
     cd ../offeneskoeln/scripts/osm-import/
-    python ../../../python-osm/src/osm/multipolygon.py -r 62578 -m koeln.poly
+    python -m osm.multipolygon -r 62578 -m koeln.poly
     wget -N http://download.geofabrik.de/openstreetmap/europe/germany/nordrhein-westfalen/koeln-regbez.osm.bz2
     bunzip2 koeln-regbez.osm.bz2
     osmosis --read-xml file="koeln-regbez.osm" --bounding-polygon file="koeln.poly"  --write-xml file="koeln.osm"
