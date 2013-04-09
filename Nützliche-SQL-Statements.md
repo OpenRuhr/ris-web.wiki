@@ -1,3 +1,5 @@
+ACHTUNG: Diese Seite beschreibt Funktionen, wie sie vor Version 2 in Gebrauch waren. In Version 2 kommt keine SQL-Datenbank mehr zum Einsatz.
+
 Dies ist eine Sammlung von SQL-Statements, die man immer wieder mal gebrauchen könnte.
 
 ### Anzahl der PDF-Seiten
