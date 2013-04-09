@@ -6,5 +6,7 @@ Hier werden größere Änderungen an der Applikation dokumentiert. Es gibt auch 
 * Dateianhänge werden in MongoDB gespeichert, nicht mehr im Dateisystem
 * ElasticSearch ersetzt Solr
 * Flask ersetzt web.py
+* Dokumenten-Detailseiten sind von Suchmaschinen indizierbar
+* XML Sitemaps für Dokumenten-Detailseiten-URLs
 * MapQuest/OSM Nominatim Geocoding ersetzt Yahoo! Placefinder
 * Script `count_current_visitors.py` wird nicht mehr angeboten
