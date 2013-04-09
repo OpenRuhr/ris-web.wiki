@@ -7,3 +7,4 @@ Hier werden größere Änderungen an der Applikation dokumentiert. Es gibt auch 
 * ElasticSearch ersetzt Solr
 * Flask ersetzt web.py
 * MapQuest/OSM Nominatim Geocoding ersetzt Yahoo! Placefinder
+* Script `count_current_visitors.py` wird nicht mehr angeboten
