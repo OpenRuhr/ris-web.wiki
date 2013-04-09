@@ -1,0 +1,9 @@
+Hier werden größere Änderungen an der Applikation dokumentiert. Es gibt auch noch ein gesondertes Changelog für Änderungen an der Webservice API.
+
+## Version 2.0
+
+* MongoDB ersetzt MySQL
+* Dateianhänge werden in MongoDB gespeichert, nicht mehr im Dateisystem
+* ElasticSearch ersetzt Solr
+* Flask ersetzt web.py
+* MapQuest/OSM Nominatim Geocoding ersetzt Yahoo! Placefinder
