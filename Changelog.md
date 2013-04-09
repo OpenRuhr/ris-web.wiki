@@ -10,3 +10,4 @@ Hier werden größere Änderungen an der Applikation dokumentiert. Es gibt auch 
 * XML Sitemaps für Dokumenten-Detailseiten-URLs
 * MapQuest/OSM Nominatim Geocoding ersetzt Yahoo! Placefinder
 * Script `count_current_visitors.py` wird nicht mehr angeboten
+* Exportscript für Datenbank-Dumps (`generate_data_dump.py`)
