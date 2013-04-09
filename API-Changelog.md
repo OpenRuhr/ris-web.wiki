@@ -8,4 +8,4 @@ Dokumentation der Änderungen an der Webservice API
 
 ### Methode /api/locations
 
-* Die Durchschnitts-Koordinaten (Feld `response.averages`) werden nicht mehr ausgegeben. Wer diese benötigt, muss sie im Client selbst berechnen.
+* Die Durchschnitts-Koordinaten (Feld `response.averages`) werden nicht mehr ausgegeben.
