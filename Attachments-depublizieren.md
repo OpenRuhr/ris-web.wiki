@@ -1,3 +1,5 @@
+**ACHTUNG: Diese Seite beschreibt Funktionen, wie sie vor Version 2 in Gebrauch waren. Sie sollte demnächst aktualisiert werden, sobald Version 2 fertig ist.**
+
 ## Das Script depublish.py
 
 Führe das Script ohne Parameter auf der Kommandozeile aus, um einen kurzen Hilfetext angezeigt zu bekommen.
