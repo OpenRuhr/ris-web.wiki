@@ -1,3 +1,5 @@
+**ACHTUNG: Diese Seite beschreibt Funktionen, wie sie vor Version 2 in Gebrauch waren. Sie sollte demnächst aktualisiert werden, sobald Version 2 fertig ist.**
+
 Offenes Köln greift auf bestimmte Daten des [OpenStreetMap](http://www.openstreetmap.org/) (OSM) Projekts zurück. Diese werden in die Datenbank von Offenes Köln importiert. Hier wird beschrieben, wie der Import funktioniert.
 
 ## Zusammenfassung
