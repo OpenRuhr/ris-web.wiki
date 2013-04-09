@@ -1,6 +1,4 @@
-Die Offenes Köln API soll eine nachvollziehbare und wohlüberlegte Terminologie verwenden. Hier wird sie grade entwickelt.
-
-_Die Angaben beziehen sich auf das Release am 28. Februar, sind also noch nicht gültig._
+Die Offenes Köln API soll eine nachvollziehbare und wohlüberlegte Terminologie verwenden. Dies ist die Dokumentation dazu.
 
 ### agendaitem
 Ein Tagesordnungspunkt einer Sitzung
