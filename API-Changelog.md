@@ -8,4 +8,5 @@ Dokumentation der Änderungen an der Webservice API
 
 ### Methode /api/locations
 
+* Die Ergebnisliste ist nun nicht mehr in `result.streets`, sondern direkt in results zu finden. Das Element `result.streets` entfällt.
 * Die Durchschnitts-Koordinaten (Feld `response.averages`) werden nicht mehr ausgegeben.
