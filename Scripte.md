@@ -32,7 +32,7 @@ Geo-Referenzen sind im aktuellen Stadium sehr primitiv. Es wird einfach eine Lis
 
 Das Script wird nach `generate_fulltext.py` ausgeführt, da es die hinterlegten Volltexte verarbeitet.
 
-### elasticsearch_import.py
+## elasticsearch_import.py
 
 **Füllt den Suchindex von ElasticSearch***
 
