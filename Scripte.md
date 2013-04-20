@@ -36,7 +36,7 @@ Es werden keine Kommandozeilen-Parameter benötigt.
 
 ## generate_georeferences.py
 
-**Erzeugt Geo-Referenzen zu Vorlagen***
+**Erzeugt Geo-Referenzen zu Vorlagen**
 
 Das Script durchsucht alle Vorlagen (Collection `submissions`) nach Einträgen ohne Geo-Referenzen. Dort, wo keine vorhanden sind, durchsucht es den Volltext der zugehörigen Anlagen (`attachments`). Gefundene Geo-Referenzen werden zur submission hinzugefügt.
 
