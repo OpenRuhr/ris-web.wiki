@@ -40,14 +40,6 @@ Die Volltextsuche von Offenes Köln läuft über ElasticSearch (ES). Das Script 
 
 Das Script sollte immer dann ausgeführt werden, wenn durch Scrapen neue Inhalte hinzu gekommen sind. Zuvor sollten allerdings `generate_fulltext.py` und `generate_georeferences.py` gelaufen sein, da diese zusätzliche Inhalte für die Suche generieren.
 
-## generate_data_dump.py
-
-**Erzeugt statische Daten-Dumps**
-
-Hiermit werden die Daten-Dumps generiert, die im Web unter /daten/ angeboten werden. Das Script erzeugt Dumps für alle öffentlichen MongoDB Collections, packt diese in einem .tar.bz2 Paket und schiebt dieses an die richtige Stelle.
-
-Das Script kann so oft ausgeführt werden, wie es notwendig erscheint.
-
 ## generate_submissions_rss_feed.py
 
 **Erzeugt RSS-Feed der Vorlagen**
@@ -63,6 +55,20 @@ Die jeweils vorhandene XML Datei wird nur dann überschrieben, wenn neue Inhalte
 Für die bessere Indexierung der Inhalte durch Suchmaschinen werden XML-Sitemaps mit allen URLs von Anhängen und Vorlagen generiert.
 
 Dieses Script sollte nach einem Scraper-Durchlauf ausgeführt werden.
+
+## generate_data_dump.py
+
+**Erzeugt statische Daten-Dumps**
+
+Hiermit werden die Daten-Dumps generiert, die im Web unter /daten/ angeboten werden. Das Script erzeugt Dumps für alle öffentlichen MongoDB Collections, packt diese in einem .tar.bz2 Paket und schiebt dieses an die richtige Stelle.
+
+Das Script kann so oft ausgeführt werden, wie es notwendig erscheint.
+
+## export_attachments.py
+
+**Exportiert die Datei-Anhänge für einen bestimmten Datumsbereich**
+
+Mit diesem Script können bei Bedarf alle Attachments, die in einem bestimmten Datumsbereich gescrapet wurden, aus der Datenbank in ein .tar.bz2 Archiv exportiert werden. So können beispielsweise neue Attachments zur Sichtung effizient vom Server herunter geladen werden.
 
 ## remove_thumbs.py
 
