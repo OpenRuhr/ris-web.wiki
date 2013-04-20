@@ -19,3 +19,13 @@ Das Script greift auf das Programm `pdftotext` zu, das Bestandteil von [XPDF](ht
 Dieses Script sollte periodisch oder nach jedem Scrapen ausgeführt werden. Es durchsucht in der Datenbank die Collection `attachments` nach Einträgen, die bisher noch keine Vorschaubilder haben oder wo die Vorschaubilder veraltet sein könnten.
 
 Die Vorschaubilder werden im konfigurierten Pfad im Dateisystem abgelegt. Hierbei werden Unterverzeichnisse angelegt, um in allen Dateisystemen einen performanten Dateizugriff zu gewährleisten.
+
+## generate_georeferences.py
+
+**Erzeugt Geo-Referenzen zu Vorlagen***
+
+Das Script durchsucht alle Vorlagen (Collection `submissions`) nach Einträgen ohne Geo-Referenzen. Dort, wo keine vorhanden sind, durchsucht es den Volltext der zugehörigen Anlagen (`attachments`). Gefundene Geo-Referenzen werden zur submission hinzugefügt.
+
+Geo-Referenzen sind im aktuellen Stadium sehr primitiv. Es wird einfach eine Liste der im Volltext gefundenen Straßennamen (in der kanonischen Schreibweise) geführt. Dies erlaubt jedoch, die entsrechenden Vorlagen über eine Suche nach dem kanonischen Straßennamen aufzufinden.
+
+Das Script sollte nach `generate_fulltext.py` ausgeführt werden, da es den Volltext einbezieht.
