@@ -2,6 +2,8 @@ Hier werden diverse Komandozeilen-Tools im Umfang von Offenes Köln beschrieben.
 
 Alle Scripte sollten im Ordner `scripts` liegen. Sie werden normalerweise vom Hauptverzeichnis aus ausgeführt. Ausnahmen werden gesondert erwähnt.
 
+**TODO:** Aufruf-Beispiele ergänzen
+
 ## generate_fulltext.py
 
 **Dient der Extraktion von Texten aus PDFs.**
