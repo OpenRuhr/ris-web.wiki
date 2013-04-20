@@ -14,6 +14,12 @@ Dieses Script sollte periodisch oder nach jedem Scrapen ausgeführt werden. Es g
 
 Das Script greift auf das Programm `pdftotext` zu, das Bestandteil von [XPDF](http://www.foolabs.com/xpdf/home.html) ist.
 
+### Aufruf
+
+    python scripts/generate_fulltext.py
+
+Es werden keine Kommandozeilen-Parameter benötigt.
+
 ## generate_thumbs.py
 
 **Erzeugt Vorschaubilder zu Datei-Anlagen**
@@ -23,6 +29,12 @@ Dieses Script sollte periodisch oder nach jedem Scrapen ausgeführt werden. Es d
 Die Vorschaubilder werden im konfigurierten Pfad im Dateisystem abgelegt. Hierbei werden Unterverzeichnisse angelegt, um in allen Dateisystemen einen performanten Dateizugriff zu gewährleisten.
 
 Die Thumbnail-Erzeugung macht Gebrauch von Ghostscript.
+
+### Aufruf
+
+    python scripts/generate_thumbs.py
+
+Es werden keine Kommandozeilen-Parameter benötigt.
 
 ## generate_georeferences.py
 
@@ -34,6 +46,12 @@ Geo-Referenzen sind im aktuellen Stadium sehr primitiv. Es wird einfach eine Lis
 
 Das Script wird nach `generate_fulltext.py` ausgeführt, da es die hinterlegten Volltexte verarbeitet.
 
+### Aufruf
+
+    python scripts/generate_georeferences.py
+
+Es werden keine Kommandozeilen-Parameter benötigt.
+
 ## elasticsearch_import.py
 
 **Füllt den Index der Suchmaschine**
@@ -41,6 +59,12 @@ Das Script wird nach `generate_fulltext.py` ausgeführt, da es die hinterlegten 
 Die Volltextsuche von Offenes Köln läuft über ElasticSearch (ES). Das Script `elasticsearch_import.py` erstellt bei jedem Durchlauf einen neuen ES-Index und import die für die Suche relevanten Inhalte aus MongoDB in diesen Index. Der bestehende Index bleibt während diesem Vorgang weiter nutzbar. Sobald der Import abgeschlossen ist, wird der alte Index entfernt und der neue Index für die Suche genutzt.
 
 Das Script sollte immer dann ausgeführt werden, wenn durch Scrapen neue Inhalte hinzu gekommen sind. Zuvor sollten allerdings `generate_fulltext.py` und `generate_georeferences.py` gelaufen sein, da diese zusätzliche Inhalte für die Suche generieren.
+
+### Aufruf
+
+    python scripts/elasticsearch_import.py
+
+Es werden keine Kommandozeilen-Parameter benötigt.
 
 ## generate_submissions_rss_feed.py
 
@@ -50,6 +74,12 @@ Dieses Script generiert einen RSS-Feed mit den neusten Vorlagen (`submissions`).
 
 Die jeweils vorhandene XML Datei wird nur dann überschrieben, wenn neue Inhalte vorhanden sind. So wird der unnötige Abruf der Feed-Datei durch Clients unterbunden.
 
+### Aufruf
+
+    python scripts/generate_submissions_rss_feed.py
+
+Es werden keine Kommandozeilen-Parameter benötigt.
+
 ## generate_xml_sitemaps.py
 
 **Erzeugt XML-Sitemaps für Vorlagen (submissions) und Anhänge (attachments)**
@@ -58,13 +88,25 @@ Für die bessere Indexierung der Inhalte durch Suchmaschinen werden XML-Sitemaps
 
 Dieses Script sollte nach einem Scraper-Durchlauf ausgeführt werden.
 
+### Aufruf
+
+    python scripts/generate_xml_sitemaps.py
+
+Es werden keine Kommandozeilen-Parameter benötigt.
+
 ## generate_data_dump.py
 
 **Erzeugt statische Daten-Dumps**
 
 Hiermit werden die Daten-Dumps generiert, die im Web unter /daten/ angeboten werden. Das Script erzeugt Dumps für alle öffentlichen MongoDB Collections, packt diese in einem .tar.bz2 Paket und schiebt dieses an die richtige Stelle.
 
-Das Script kann so oft ausgeführt werden, wie es notwendig erscheint.
+Das Script kann so oft ausgeführt werden, wie es notwendig erscheint. Die Dumps werden mit Datum im Dateinamen versehen. Es wird davon ausgegangen, dass maximal einmal täglich ein Dump erzeugt werden soll.
+
+### Aufruf
+
+    python scripts/generate_data_dump.py
+
+Es werden keine Kommandozeilen-Parameter benötigt.
 
 ## export_attachments.py
 
@@ -72,8 +114,28 @@ Das Script kann so oft ausgeführt werden, wie es notwendig erscheint.
 
 Mit diesem Script können bei Bedarf alle Attachments, die in einem bestimmten Datumsbereich gescrapet wurden, aus der Datenbank in ein .tar.bz2 Archiv exportiert werden. So können beispielsweise neue Attachments zur Sichtung effizient vom Server herunter geladen werden.
 
+### Aufruf
+
+So können alle Attachments, die in Januar/Februar 2013 geändert wurden, exportiert werden:
+
+    python scripts/export_attachments.py 201301-201302
+
+Alle Attachments, die ab dem 14. März 2013 geändert wurden, exportieren:
+
+    python scripts/export_attachments.py 20130314-
+
+Alle Attachments, die im Februar 2013 geändert wurden, exportieren:
+
+    python scripts/export_attachments.py 201302
+
+Mit dem Parameter `-v` kann die Ausgabe von Informationen aktiviert werden.
+
 ## remove_thumbs.py
 
 **Löscht alle Vorschaubilder aus der Datenbank**
 
 Ein Helferlein zum Entfernen aller Thumbnail-Einträge aus der Datenbank. Die eigentlichen Thumbnail-Dateien im Dateisystem werden nicht gelöscht - das geht einfach mit `rm -r webapp/static/thumbs/*`.
+
+### Aufruf
+
+    python scripts/remove_thumbs.py
