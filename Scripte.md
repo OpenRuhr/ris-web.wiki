@@ -63,3 +63,9 @@ Die jeweils vorhandene XML Datei wird nur dann überschrieben, wenn neue Inhalte
 Für die bessere Indexierung der Inhalte durch Suchmaschinen werden XML-Sitemaps mit allen URLs von Anhängen und Vorlagen generiert.
 
 Dieses Script sollte nach einem Scraper-Durchlauf ausgeführt werden.
+
+## remove_thumbs.py
+
+**Löscht alle Vorschaubilder aus der Datenbank**
+
+Ein Helferlein zum Entfernen aller Thumbnail-Einträge aus der Datenbank. Die eigentlichen Thumbnail-Dateien im Dateisystem werden nicht gelöscht - das geht einfach mit `rm -r webapp/static/thumbs/*`.
