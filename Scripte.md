@@ -20,6 +20,8 @@ Dieses Script sollte periodisch oder nach jedem Scrapen ausgeführt werden. Es d
 
 Die Vorschaubilder werden im konfigurierten Pfad im Dateisystem abgelegt. Hierbei werden Unterverzeichnisse angelegt, um in allen Dateisystemen einen performanten Dateizugriff zu gewährleisten.
 
+Die Thumbnail-Erzeugung macht Gebrauch von Ghostscript.
+
 ## generate_georeferences.py
 
 **Erzeugt Geo-Referenzen zu Vorlagen***
@@ -28,4 +30,12 @@ Das Script durchsucht alle Vorlagen (Collection `submissions`) nach Einträgen o
 
 Geo-Referenzen sind im aktuellen Stadium sehr primitiv. Es wird einfach eine Liste der im Volltext gefundenen Straßennamen (in der kanonischen Schreibweise) geführt. Dies erlaubt jedoch, die entsrechenden Vorlagen über eine Suche nach dem kanonischen Straßennamen aufzufinden.
 
-Das Script sollte nach `generate_fulltext.py` ausgeführt werden, da es den Volltext einbezieht.
+Das Script wird nach `generate_fulltext.py` ausgeführt, da es die hinterlegten Volltexte verarbeitet.
+
+### elasticsearch_import.py
+
+**Füllt den Suchindex von ElasticSearch***
+
+Die Volltextsuche von Offenes Köln läuft über ElasticSearch (ES). Das Script `elasticsearch_import.py` erstellt bei jedem Durchlauf einen neuen ES-Index und import die für die Suche relevanten Inhalte aus MongoDB in diesen Index. Der bestehende Index bleibt während diesem Vorgang weiter nutzbar. Sobald der Import abgeschlossen ist, wird der alte Index entfernt und der neue Index für die Suche genutzt.
+
+Das Script sollte immer dann ausgeführt werden, wenn durch Scrapen neue Inhalte hinzu gekommen sind. Zuvor sollten allerdings `generate_fulltext.py` und `generate_georeferences.py` gelaufen sein, da diese zusätzliche Inhalte für die Suche generieren.
