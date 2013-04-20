@@ -34,8 +34,32 @@ Das Script wird nach `generate_fulltext.py` ausgeführt, da es die hinterlegten 
 
 ## elasticsearch_import.py
 
-**Füllt den Suchindex von ElasticSearch***
+**Füllt den Index der Suchmaschine**
 
 Die Volltextsuche von Offenes Köln läuft über ElasticSearch (ES). Das Script `elasticsearch_import.py` erstellt bei jedem Durchlauf einen neuen ES-Index und import die für die Suche relevanten Inhalte aus MongoDB in diesen Index. Der bestehende Index bleibt während diesem Vorgang weiter nutzbar. Sobald der Import abgeschlossen ist, wird der alte Index entfernt und der neue Index für die Suche genutzt.
 
 Das Script sollte immer dann ausgeführt werden, wenn durch Scrapen neue Inhalte hinzu gekommen sind. Zuvor sollten allerdings `generate_fulltext.py` und `generate_georeferences.py` gelaufen sein, da diese zusätzliche Inhalte für die Suche generieren.
+
+## generate_data_dump.py
+
+**Erzeugt statische Daten-Dumps**
+
+Hiermit werden die Daten-Dumps generiert, die im Web unter /daten/ angeboten werden. Das Script erzeugt Dumps für alle öffentlichen MongoDB Collections, packt diese in einem .tar.bz2 Paket und schiebt dieses an die richtige Stelle.
+
+Das Script kann so oft ausgeführt werden, wie es notwendig erscheint.
+
+## generate_submissions_rss_feed.py
+
+**Erzeugt RSS-Feed der Vorlagen**
+
+Dieses Script generiert einen RSS-Feed mit den neusten Vorlagen (`submissions`). Es sollte daher periodisch oder nach dem Scrapen ausgeführt werden. Das Ergebnis wird als statische XML-Datei im /static/ Verzeichnis abgelegt, wo sie von Webnutzern abgerufen werden kann.
+
+Die jeweils vorhandene XML Datei wird nur dann überschrieben, wenn neue Inhalte vorhanden sind. So wird der unnötige Abruf der Feed-Datei durch Clients unterbunden.
+
+## generate_xml_sitemaps.py
+
+**Erzeugt XML-Sitemaps für Vorlagen (submissions) und Anhänge (attachments)**
+
+Für die bessere Indexierung der Inhalte durch Suchmaschinen werden XML-Sitemaps mit allen URLs von Anhängen und Vorlagen generiert.
+
+Dieses Script sollte nach einem Scraper-Durchlauf ausgeführt werden.
