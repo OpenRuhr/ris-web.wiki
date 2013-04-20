@@ -1,0 +1,21 @@
+Hier werden diverse Komandozeilen-Tools im Umfang von Offenes Köln beschrieben.
+
+Alle Scripte sollten im Ordner `scripts` liegen. Sie werden normalerweise vom Hauptverzeichnis aus ausgeführt. Ausnahmen werden gesondert erwähnt.
+
+## generate_fulltext.py
+
+**Dient der Extraktion von Texten aus PDFs.**
+
+Ohne dieses Script würde die Suche nur über Metadaten (Titel, Kurzbeschreibungen) laufen.
+
+Dieses Script sollte periodisch oder nach jedem Scrapen ausgeführt werden. Es greift auf die Datenbank zu und findet dort Einträge in der Collection `attachments`, die noch keine Volltext-Einträge haben oder deren Volltext-Einträge veraltet sind, weil sich die Datei geändert hat. Für diese Einträge werden dann die Volltexte extrahiert und in der Datenbank abgelegt.
+
+Das Script greift auf das Programm `pdftotext` zu, das Bestandteil von [XPDF](http://www.foolabs.com/xpdf/home.html) ist.
+
+## generate_thumbs.py
+
+**Erzeugt Vorschaubilder zu Datei-Anlagen**
+
+Dieses Script sollte periodisch oder nach jedem Scrapen ausgeführt werden. Es durchsucht in der Datenbank die Collection `attachments` nach Einträgen, die bisher noch keine Vorschaubilder haben oder wo die Vorschaubilder veraltet sein könnten.
+
+Die Vorschaubilder werden im konfigurierten Pfad im Dateisystem abgelegt. Hierbei werden Unterverzeichnisse angelegt, um in allen Dateisystemen einen performanten Dateizugriff zu gewährleisten.
