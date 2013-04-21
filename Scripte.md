@@ -137,3 +137,11 @@ Ein Helferlein zum Entfernen aller Thumbnail-Einträge aus der Datenbank. Die ei
 ### Aufruf
 
     python scripts/remove_thumbs.py
+
+## db_stats.py
+
+**Gibt Statistiken über die Datenbank-Inhalte aus**
+
+### Aufruf
+
+    python scripts/db_stats.py
