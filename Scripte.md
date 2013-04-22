@@ -150,4 +150,21 @@ Ein Helferlein zum Entfernen aller Thumbnail-Einträge aus der Datenbank. Die ei
 
 **Depublizieren eines Anhangs**
 
-Weitere Informationen auf der Seite [Attachments depublizieren](Attachments-depublizieren).
+Hiermit werden Anhang-Dateien aus der Datenbank gelöscht, entsprechende Volltexte und Thumbnails aus der Datenbank entfernt und Informationen über die Depublikation in der Datenbank hinterlegt.
+
+Das Script erwartet drei Parameter.
+
+* `-id`: Die ID des Attachments
+* `-c`: Den Code für den Grund, warum das Attachment entfernt wird
+* `-m`: Eine ausführliche Erläuterung. Dieser Text wird Endnutzern angezeigt und sollte möglichst informativ und verständlich sein.
+
+### Mögliche Codes:
+
+* `COPYRIGHT`: Steht für einen Fall, in dem ein Rechteinhaber die Entfernung veranlasst hat
+* `COPYRIGHT_RISK`: Dies ist für Fälle, in denen wir vorsorglich entfernen, um nicht belangt werden zu können
+* `NONPUBLIC_DOCUMENT`: Für Dokumente, die irrtümlich als öffentlich gekennzeichnet wurden
+* `PRIVACY`: Wenn das Dokument das Recht eines Individuums auf informationelle Selbstbestimmung verletzt, also unerwünscht private Daten einer Person freigibt.
+
+### Aufruf
+
+    python scripts/depublish_attachment.py -id 515f2d4bc9791e3320c0ef14 -c COPYRIGHT_RISK -m "Lange Geschichte..."
