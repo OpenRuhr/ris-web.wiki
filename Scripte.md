@@ -145,3 +145,9 @@ Ein Helferlein zum Entfernen aller Thumbnail-Einträge aus der Datenbank. Die ei
 ### Aufruf
 
     python scripts/db_stats.py
+
+## depublish_attachment.py
+
+**Depublizieren eines Anhangs**
+
+Weitere Informationen auf der Seite [Attachments depublizieren](Attachments-depublizieren).
