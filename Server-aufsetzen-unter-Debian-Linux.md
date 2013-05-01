@@ -1,3 +1,5 @@
+**ACHTUNG: Die Informationen auf dieser Seite entsprechen nicht mehr dem aktuellen Stand. Eine Aktualisierung für die aktuell in Arbeit befindliche Version 2 steht kurz bevor.**
+
 Hier wird beschrieben, wie eine lauffähige Server-Umgebung für Offenes Köln mit allen benötigten Software-Paketen unter Debian Linux aufgesetzt wird.
 
 **Du kannst diese Anleitung in einem Video nachvollziehen. <http://vimeo.com/51297701>**
