@@ -22,19 +22,37 @@ Falls virtualenv für Python noch nicht installiert ist, installieren wir es ers
 
     >>> sudo pip install virtualenv
 
+Nun legen wir eine virtuelle Umgebung mit dem Namen "venv" an und aktivieren diese.
+
+    >>> virtualenv --no-site-packages venv
+    >>> source venv/bin/activate
+
 Weitere Python-Module installieren wir so:
 
     >>> pip install -r requirements.txt
 
 **Hinweis:** Wenn Du das System als **Entwicklungsumgebung** aufsetzt, solltest Du nicht die obigen beiden git-Kommandos verwenden. Clone stattdessen Deine eigenen Forks der beiden Repositories. (Ausführlicher: Erstelle Dir zunächst Forks der beiden Repositories auf github. Clone diese dann mit Lese- und Schreibrecht.)
 
-## TODO: Python-Scripte konfigurieren
+## Python-Scripte konfigurieren
 
-## TODO: Applicationserver aufsetzen
+Kopiere die mitgelieferte Konfigurationsdatei:
+
+    >>> cp config_dist.py config.py
+
+Dann bearbeite die Datei config.py. Die meisten Konfigurationsoptionen sind in der Beispieldatei gut dokumentiert.
+
+Wenn wir nun den Server über die Kommandozeile starten, sollten wir einen Fehler von ElasticSearch sehen, dass der Index (z.B. "offeneskoeln-latest") noch nicht existiert. Also machen wir damit weiter.
 
 ## TODO: Elasticsearch installieren
 
 ## TODO: Import von Daten in Elasticsearch
+
+    >>> python ./scripts/elasticsearch_import.py
+
+## TODO: Applicationserver aufsetzen
+
+cp gunicorn_conf-dist.py gunicorn_conf.py
+nano gunicorn_conf.py
 
 ## TODO: Thumbnails generieren
 
