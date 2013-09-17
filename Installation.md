@@ -51,8 +51,8 @@ Wenn wir nun den Server über die Kommandozeile starten, sollten wir einen Fehle
 
 ## TODO: Applicationserver aufsetzen
 
-cp gunicorn_conf-dist.py gunicorn_conf.py
-nano gunicorn_conf.py
+    cp gunicorn_conf-dist.py gunicorn_conf.py
+    nano gunicorn_conf.py
 
 ## TODO: Thumbnails generieren
 
