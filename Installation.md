@@ -119,21 +119,48 @@ bearbeiten sie dann.
     >>> sudo cp supervisor_conf-dist.txt /etc/supervisor/conf.d/offeneskoeln.conf
     >>> sudo nano /etc/supervisor/conf.d/offeneskoeln.conf
 
-Die erste Zeile "[program:offeneskoeln]" gibt dem Eintrag einen Namen, mit dem supervisor die Anwendung identifizieren kann.
+Die erste Zeile `[program:offeneskoeln]` gibt dem Eintrag einen Namen, mit dem Supervisor die Anwendung identifizieren kann.
 
-Der Eintrag **command** ist der gunicorn-Aufruf wie oben, allerdings mit absoluten Pfaden. Wenn die Zeile also so lautet
+Die Konfigurationsangabe `directory` gibt das Arbeitsverzeichnis für diesen Eintrag an. Supervisor wechselt sozusagen in dieses Verzeichnis, bevor es den Job startet.
+
+Der Eintrag `command` ist der gunicorn-Aufruf wie oben, allerdings mit absoluten Pfaden. Wenn die Zeile also so lautet
 
     command=/home/ok/offeneskoeln/venv/bin/gunicorn -c /home/ok/offeneskoeln/gunicorn_conf.py webapp:app
 
-muss /home/ok/offeneskoeln/venv/bin/gunicorn der Pfad zur ausführbaren gunicorn-Datei innerhalb der Python-Umgebung sein. Auch der Pfad zur Konfigurationsdatei wird 
+muss `/home/ok/offeneskoeln/venv/bin/gunicorn` der Pfad zur ausführbaren gunicorn-Datei innerhalb der Python-Umgebung sein. Auch der Pfad zur Konfigurationsdatei wird absolut angegeben.
+
+Achte hier sehr genau darauf, dass alle Pfade stimmen. Leider geben supervisord und gunicorn andernfalls nur wenig hilfreiche Fehlermeldungen.
+
+Wenn die Konfigurationsdatei fertig angepasst ist, muss Supervisor neu gestartet werden.
+
+    >>> sudo /etc/init.d/supervisor stop
+    >>> sudo /etc/init.d/supervisor start
+
+(Warum nicht einfach `restart` verwenden? Weil das, zumindest in Version 3.0a8-1 des Debian-Pakets, nicht funktioniert.)
 
 ## TODO: nginx konfigurieren
 
+Nach außen ist nginx für die Annhame von HTTP-Requests zuständig. Mit unserer Konfiguration sorgen wir
+dafür, dass Anfragen, die vorhandene Dateien betreffen, direkt von nginx ausgeliefert werden. Andere
+Aufrufe werden an gunicorn weiter gereicht.
 
+Auch für nginx ist eine Beispielkonfiguration im Repository enthalten, die an die richtige Stelle kopiert werden muss, bevor wir sie bearbeiten können.
 
-    sudo cp nginx_conf-dist.txt /etc/nginx/sites-available/offeneskoeln.de
-    sudo nano /etc/nginx/sites-available/offeneskoeln.de
-    sudo ln -s /etc/nginx/sites-available/offeneskoeln.de /etc/nginx/sites-enabled/offeneskoeln.de
+    >>> sudo cp nginx_conf-dist.txt /etc/nginx/sites-available/offeneskoeln.de
+    >>> sudo nano /etc/nginx/sites-available/offeneskoeln.de
+
+Du wirst möglicherweise dne Pfad zur Socket-Datei von gunicorn (siehe oben) Deinen Gegebenheiten anpassen
+wollen. Auch die Optionen `server_name`, `access_log`, `error_log` und `root` solltest Du anfassen.
+Achte auch darauf, dass der Name, den Du unter `upstream` vergibst (Vorgabe: `offeneskoeln_gunicorn`) zum
+Eintrag weiter unten bei `proxy_pass` passt (Vorgabe entsprechend `http://offeneskoeln_gunicorn`).
+
+Die Konfiguration wird (eine typische Debian-Gepflogenheit) aktiviert, indem im Verzeichnis `/etc/nginx/sites-enabled` ein symbolischer Link zur Konfigurationsdatei angelegt wird.
+
+    >>> sudo ln -s /etc/nginx/sites-available/offeneskoeln.de /etc/nginx/sites-enabled/offeneskoeln.de
+
+Dann wird nginx neu gestartet.
+
+    >>> sudo /etc/init.d/nginx restart
 
 ## TODO: Thumbnails generieren
 
