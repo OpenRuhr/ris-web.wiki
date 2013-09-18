@@ -83,11 +83,11 @@ ElasticSearch wird auf dem wohl bekannten Weg, über ein init-Script, gestartet.
 
     >>> sudo /etc/init.d/elasticsearch restart
 
-## TODO: Import von Daten in Elasticsearch
+## Import von Daten in ElasticSearch
 
     >>> python ./scripts/elasticsearch_import.py
 
-## TODO: Python App-Server aufsetzen
+## Python App-Server aufsetzen
 
 Wir verwenden gunicorn als Webserver für alle Anfragen, die an die Python-Webanwendung gehen. gunicorn wird
 über pip in unsere Python-Umgebung installiert. Stelle daher sicher, dass die Python-Umgebung aktiviert ist
@@ -141,10 +141,10 @@ Wenn die Konfigurationsdatei fertig angepasst ist, muss Supervisor neu gestartet
 
 (Warum nicht einfach `restart` verwenden? Weil das, zumindest in Version 3.0a8-1 des Debian-Pakets, nicht funktioniert.)
 
-## TODO: nginx konfigurieren
+## nginx konfigurieren
 
 Nach außen ist nginx für die Annhame von HTTP-Requests zuständig. Mit unserer Konfiguration sorgen wir
-dafür, dass Anfragen, die vorhandene Dateien betreffen, direkt von nginx ausgeliefert werden. Andere
+dafür, dass Anfragen, die statische Dateien betreffen, direkt von nginx ausgeliefert werden. Andere
 Aufrufe werden an gunicorn weiter gereicht.
 
 Auch für nginx ist eine Beispielkonfiguration im Repository enthalten, die an die richtige Stelle kopiert werden muss, bevor wir sie bearbeiten können.
@@ -165,6 +165,8 @@ Dann wird nginx neu gestartet.
 
     >>> sudo /etc/init.d/nginx restart
 
-## TODO: Thumbnails generieren
+## Thumbnails generieren
+
+    >>> python scripts/generate_thumbs.py
 
 ## TODO: OpenStreetMap Daten importieren
