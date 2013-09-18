@@ -60,19 +60,24 @@ Wenn wir nun den (Entwicklungs-)Server über die Kommandozeile starten,
 
 sollten wir einen Fehler von ElasticSearch sehen, dass der Index (z.B. "offeneskoeln-latest") noch nicht existiert. Also machen wir damit weiter.
 
-## TODO: Elasticsearch installieren
+## Elasticsearch installieren
+
+ElasticSearch ist eine Java-Software, d.h. es wird ein JDK benötigt. Ob das vorhanden ist, testen wir mit
 
     >>> java -version
 
-Falls eine Fehlermeldung erscheint, weil kein JDK installiert ist:
+Falls eine Fehlermeldung erscheint, weil kein JDK installiert ist, installieren wir es so:
 
     >>> sudo apt-get update
     >>> sudo apt-get install openjdk-6-jdk
 
-Dann:
+Dann erfolgt der Download und die Instalation des ElasticSearch-Debian-Pakets:
 
     >>> wget https://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-0.90.5.deb
     >>> sudo dpkg -i elasticsearch-0.90.5.deb
+
+ElasticSearch wird auf dem wohl bekannten Weg, über ein init-Script, gestartet.
+
     >>> sudo /etc/init.d/elasticsearch restart
 
 ## TODO: Import von Daten in Elasticsearch
@@ -81,12 +86,46 @@ Dann:
 
 ## TODO: Python App-Server aufsetzen
 
-    pip install gunicorn
+Wir verwenden gunicorn als Webserver für alle Anfragen, die an die Python-Webanwendung gehen. gunicorn wird
+über pip in unsere Python-Umgebung installiert. Stelle daher sicher, dass die Python-Umgebung aktiviert ist
+und das Präfix "(venv)" in der Shell vor dem Prompt angezeigt wird.
+
+    >>> pip install gunicorn
+
+Die mitgelieferte Konfigurationsdatei kopieren und dann anpassen:
+
     cp gunicorn_conf-dist.py gunicorn_conf.py
     nano gunicorn_conf.py
+
+Achte auf die Konfigurationsoption "bind". Dies ist der Pfad zum Unix-Socket, den gunicorn anlegen wird und
+über den auf eingehende Anfragen "gelauscht" wird. Diesen Pfad benötigen wir später bei der Konfiguration
+von nginx. Den Namen der Socket-Datei kannst Du frei wählen, musst aber sicher stellen, dass er noch nicht in Benutzung ist.
+
+Nun können wir testhalber gunicorn über die Kommandozeile starten, um zu sehen, ob die Konfiguration passt:
+
     gunicorn -c ./gunicorn_conf.py webapp:app
 
-TODO: Jetzt noch supervisord aufsetzen und konfigurieren.
+Hier sollten wir nur im Fall eines Fehlers eine Ausgabe erhalten. Falls kein Fehler aufgetreten ist, kann gunicorn mit Ctrl+C kann beendet werden.
+
+Wir wollen gunicorn im Server-Betrieb nicht über die Kommandozeile aufrufen, sondern im Hintergrund laufen lassen. Hierzu dient Supervisor. Falls noch nicht vorhanden, installieren und starten wir diesen zunächst
+mal:
+
+    >>> sudo apt-get install supervisord
+    >>> sudo /etc/init.d/supervisor restart
+
+Nun fügen wir für unsere Webanwendung eine Konfigurationsdatei in das Verzeichnis /etc/supervisor/conf.d hinzu. Eine Vorlage wird mit Offenes Köln mitgeliefert. Diese kopieren wir an die richtige stelle und
+bearbeiten sie dann.
+
+    >>> sudo cp supervisor_conf-dist.txt /etc/supervisor/conf.d/offeneskoeln.conf
+    >>> sudo nano /etc/supervisor/conf.d/offeneskoeln.conf
+
+Die erste Zeile "[program:offeneskoeln]" gibt dem Eintrag einen Namen, mit dem supervisor die Anwendung identifizieren kann.
+
+Der Eintrag **command** ist der gunicorn-Aufruf wie oben, allerdings mit absoluten Pfaden. Wenn die Zeile also so lautet
+
+    command=/home/ok/offeneskoeln/venv/bin/gunicorn -c /home/ok/offeneskoeln/gunicorn_conf.py webapp:app
+
+muss /home/ok/offeneskoeln/venv/bin/gunicorn der Pfad zur ausführbaren gunicorn-Datei innerhalb der Python-Umgebung sein. Auch der Pfad zur Konfigurationsdatei wird 
 
 ## TODO: nginx konfigurieren
 
