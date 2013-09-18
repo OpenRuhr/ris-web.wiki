@@ -1,7 +1,5 @@
 **ACHTUNG: Diese Seite ist Work in Progress. Hier wird die Installation der aktuellsten Software-Version (September 2013) beschrieben.**
 
-TODO: Hier fehlen Informationen zu Systemvoraussetzungen (Linux-Distribution, Pakete). Wir gehen von einem aktuellen Debian aus.
-
 ## Überblick
 
 Im Verlauf der Installation werden wir die folgenden Software-Komponenten installieren bzw. dafür sorgen,
@@ -14,6 +12,11 @@ dass diese bereit stehen:
 * Scrape-A-RIS
 * Offenes Köln
 * diverse kleinere Pakete
+
+TODO: Hier fehlen Informationen zu Systemvoraussetzungen (Linux-Distribution, Pakete). Wir gehen von einem aktuellen Debian aus.
+
+    >>> sudo apt-get update
+    >>> sudo apt-get install libjpeg-dev
 
 ## Scrape-A-RIS installieren
 
