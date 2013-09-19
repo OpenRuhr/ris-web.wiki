@@ -32,7 +32,11 @@ Die Thumbnail-Erzeugung macht Gebrauch von Ghostscript.
 
     python scripts/generate_thumbs.py
 
-Es werden keine Kommandozeilen-Parameter benötigt.
+Bei einzelnen PDF-Dateien kann die Erzeugung von Thumbnails sehr lange dauern. Standardmäßig bricht der Vorgang nach 10 Sekunden (am jeweiligen Attachment) ab. Damit sollte es möglich sein, für die meisten vorkommenden Anhänge die Thumbnails zu erzeugen. Um manuell die Wartezeit zu erhöhehen, kann der Parameter `--timeout` an der Kommandozeile engesetzt werden.
+
+So wird beispielsweise die Wartezeit auf 100 Sekunden herauf gesetzt:
+
+    python scripts/generate_thumbs.py --timeout 100
 
 ## generate_georeferences.py
 
