@@ -7,3 +7,5 @@ Da hier noch kein Issue-Tracker eingerichtet ist verwende ich diese Seite dafür
 - Ist der Readme-Text noch aktuell?
 
 - Geht es nur um openruhr oder nun um eine bundesweite Plattform?
+
+- [OpenGovLD](https://github.com/OpenGovLD/specs/) Ausgabe (Andreas Kuckartz, vorausssichtlich bis Sommer 2015)
