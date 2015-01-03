@@ -2,7 +2,7 @@
 
 Da hier noch kein Issue-Tracker eingerichtet ist verwende ich diese Seite dafür.
 
-- Es gibt Änderungen in Offenes Köln, die hier bisher nicht nachvollzogen sind. Steht das noch aus oder sind die aus irgendwelchen Gründen nicht brauchbar?
+- Es gibt Änderungen im [Repository von Offenes Köln](https://github.com/marians/offeneskoeln), die hier bisher nicht nachvollzogen sind. Steht das noch aus oder sind die aus irgendwelchen Gründen nicht brauchbar?
 
 - Ist der Readme-Text noch aktuell?
 
